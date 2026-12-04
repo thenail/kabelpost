@@ -869,7 +869,7 @@ Same channels as Astro Dimmer:
   Windows 10 the installer bootstraps the WebView2 runtime if it's missing.
 - **winget** manifest.
 - Code signing via SignPath, as Astro Dimmer is set up for.
-- The source lives in Azure DevOps, and is published at
+- The source lives at
   [github.com/thenail/kabelpost](https://github.com/thenail/kabelpost), whose
   GitHub Pages site (`docs/index.html`) holds the Store's privacy and support links.
 - The website, privacy statement and terms of use are at
