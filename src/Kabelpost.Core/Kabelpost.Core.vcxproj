@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything that is logic rather than UI or Windows plumbing: the settings
+  file, flyout placement, and - from M1 - MIME, IMAP, SMTP, the store and
+  search. Plain C++ with no WinRT, so the tests can link it without a XAML
+  runtime.
+-->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{4F6B2D1A-7C3E-4B5A-9D8E-1A2B3C4D5E60}</ProjectGuid>
+    <RootNamespace>KabelpostCore</RootNamespace>
+    <RepoRoot>$(MSBuildThisFileDirectory)..\..\</RepoRoot>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' &gt;= '18.0'">v145</PlatformToolset>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' &lt; '18.0'">v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(RepoRoot)build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(RepoRoot)build\obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <WarningLevel>Level4</WarningLevel>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8</AdditionalOptions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(RepoRoot)third_party\sqlite;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <!-- FTS5 for search (M2); no extension loading; double-quoted strings are identifiers only. -->
+      <PreprocessorDefinitions>SQLITE_ENABLE_FTS5;SQLITE_DQS=0;SQLITE_OMIT_LOAD_EXTENSION;SQLITE_DEFAULT_WAL_SYNCHRONOUS=1;SQLITE_THREADSAFE=2;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="Json.h" />
+    <ClInclude Include="Demo.h" />
+    <ClInclude Include="Settings.h" />
+    <ClInclude Include="FlyoutPlacement.h" />
+    <ClInclude Include="MailSummary.h" />
+    <ClInclude Include="Ui\MainModel.h" />
+    <ClInclude Include="Mime\Mime.h" />
+    <ClInclude Include="Imap\Imap.h" />
+    <ClInclude Include="Smtp\Smtp.h" />
+    <ClInclude Include="Mime\Compose.h" />
+    <ClInclude Include="Mime\Draft.h" />
+    <ClInclude Include="Identities\Identities.h" />
+    <ClInclude Include="Mcp\McpServer.h" />
+    <ClInclude Include="Net\Transport.h" />
+    <ClInclude Include="Store\MailStore.h" />
+    <ClInclude Include="Sync\Sync.h" />
+    <ClInclude Include="Providers\Providers.h" />
+    <ClInclude Include="Providers\Autoconfig.h" />
+    <ClInclude Include="Render\ReadingHtml.h" />
+    <ClInclude Include="Render\Bimi.h" />
+    <ClInclude Include="Search\Query.h" />
+    <ClInclude Include="Calendar\Event.h" />
+    <ClInclude Include="Calendar\Time.h" />
+    <ClInclude Include="Calendar\ICalendar.h" />
+    <ClInclude Include="Calendar\Remote.h" />
+    <ClInclude Include="Calendar\Layout.h" />
+    <ClInclude Include="Assistant\Prompt.h" />
+    <ClInclude Include="Assistant\Models.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="Json.cpp" />
+    <ClCompile Include="Demo.cpp" />
+    <ClCompile Include="Settings.cpp" />
+    <ClCompile Include="FlyoutPlacement.cpp" />
+    <ClCompile Include="MailSummary.cpp" />
+    <ClCompile Include="Ui\MainModel.cpp" />
+    <ClCompile Include="Mime\Mime.cpp" />
+    <ClCompile Include="Imap\Imap.cpp" />
+    <ClCompile Include="Smtp\Smtp.cpp" />
+    <ClCompile Include="Mime\Compose.cpp" />
+    <ClCompile Include="Mime\Draft.cpp" />
+    <ClCompile Include="Identities\Identities.cpp" />
+    <ClCompile Include="Mcp\McpServer.cpp" />
+    <ClCompile Include="Store\MailStore.cpp" />
+    <ClCompile Include="Sync\Sync.cpp" />
+    <ClCompile Include="Providers\Providers.cpp" />
+    <ClCompile Include="Providers\Autoconfig.cpp" />
+    <ClCompile Include="Render\ReadingHtml.cpp" />
+    <ClCompile Include="Render\Bimi.cpp" />
+    <ClCompile Include="Search\Query.cpp" />
+    <ClCompile Include="Calendar\Time.cpp" />
+    <ClCompile Include="Calendar\ICalendar.cpp" />
+    <ClCompile Include="Calendar\Remote.cpp" />
+    <ClCompile Include="Calendar\Layout.cpp" />
+    <!-- SQLite, vendored (third_party\sqlite): C, no precompiled header, its own warnings. -->
+    <ClCompile Include="$(RepoRoot)third_party\sqlite\sqlite3.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>Default</LanguageStandard_C>
+      <Optimization>MaxSpeed</Optimization>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <SupportJustMyCode>false</SupportJustMyCode>
+    </ClCompile>
+    <ClCompile Include="Assistant\Prompt.cpp" />
+    <ClCompile Include="Assistant\Models.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

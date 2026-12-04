@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Kabelpost</title>
+  <rect x="1" y="11" width="62" height="42" rx="8" fill="#6d28d9"/>
+  <path d="M1.85 15.2L28.3 35.4A5.4 5.4 0 0 0 35.7 35.4L62.15 15.2A8 8 0 0 0 55 11H9A8 8 0 0 0 1.85 15.2Z" fill="#c4b5fd"/>
+</svg>

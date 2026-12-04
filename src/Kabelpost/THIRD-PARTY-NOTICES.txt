@@ -1,0 +1,21 @@
+Kabelpost
+Third-party notices
+
+Kabelpost ships the following third-party components. Each one's own licence
+file is in the licenses folder beside Kabelpost.exe.
+
+  Windows App SDK (WinUI 3)          MIT          licenses\WindowsAppSDK
+  WebView2 SDK                        BSD-3-Clause licenses\WebView2
+  C++/WinRT                           MIT          licenses\CppWinRT
+  Windows Implementation Libraries    MIT          licenses\WIL
+  llama.cpp and ggml                  MIT          licenses\llama.cpp
+  SQLite                              Public domain (no licence file)
+
+The settings icon in the taskbar panel is "ic_fluent_settings_20_regular"
+from Fluent UI System Icons, Copyright (c) 2020 Microsoft Corporation,
+used under the MIT License.
+
+The assistant's language models are not part of Kabelpost: they are
+downloaded only when the user asks, from Hugging Face. They are Qwen3.5 2B
+and Qwen3.5 4B by the Qwen team (Alibaba Cloud), Apache License 2.0, in
+GGUF form by Unsloth.

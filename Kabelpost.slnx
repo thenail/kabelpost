@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="ARM64" />
+  </Configurations>
+  <Project Path="src/Kabelpost.Core/Kabelpost.Core.vcxproj" />
+  <Project Path="src/Kabelpost/Kabelpost.vcxproj" />
+  <Project Path="tests/Kabelpost.Tests/Kabelpost.Tests.vcxproj" />
+</Solution>

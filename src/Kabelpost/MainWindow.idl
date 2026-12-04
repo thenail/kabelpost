@@ -1,0 +1,14 @@
+namespace Kabelpost
+{
+    [default_interface]
+    runtimeclass MainWindow : Microsoft.UI.Xaml.Window
+    {
+        MainWindow();
+
+        /// Brings the window back to the front, un-minimising it first.
+        void RestoreAndActivate();
+
+        /// Selects Settings in the navigation.
+        void ShowSettings();
+    }
+}

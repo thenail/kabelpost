@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Microsoft Store package: the same files the installer and the zip take,
+  packed as an MSIX by build.ps1 -Store, which fills in $Version$ and
+  $Architecture$. See README.md beside this file.
+
+  Identity Name, Publisher and PublisherDisplayName are exactly the values
+  Partner Center gives the app (Product management > Product identity; Store
+  ID 9N7J0WP9VJRK). Never change them: the Store refuses any other.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 uap5 desktop rescap">
+
+  <Identity
+    Name="10870thenail.Kabelpost"
+    Publisher="CN=29C2969E-723A-4E87-9379-787C2F8BA50C"
+    Version="$Version$"
+    ProcessorArchitecture="$Architecture$" />
+
+  <Properties>
+    <DisplayName>Kabelpost</DisplayName>
+    <PublisherDisplayName>thenail</PublisherDisplayName>
+    <Logo>Images\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-US" />
+    <Resource Language="da" />
+    <Resource Language="de" />
+    <Resource Language="es" />
+    <Resource Language="fi" />
+    <Resource Language="fr" />
+    <Resource Language="it" />
+    <Resource Language="ja" />
+    <Resource Language="ko" />
+    <Resource Language="nb" />
+    <Resource Language="nl" />
+    <Resource Language="pl" />
+    <Resource Language="pt-BR" />
+    <Resource Language="pt-PT" />
+    <Resource Language="ru" />
+    <Resource Language="sv" />
+    <Resource Language="tr" />
+    <Resource Language="zh-Hans" />
+    <Resource Language="zh-Hant" />
+  </Resources>
+
+  <Applications>
+    <Application Id="Kabelpost" Executable="Kabelpost.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Kabelpost"
+        Description="Email for Windows."
+        BackgroundColor="transparent"
+        Square150x150Logo="Images\Square150x150Logo.png"
+        Square44x44Logo="Images\Square44x44Logo.png" />
+
+      <Extensions>
+        <!-- Start with Windows, in the tray (Native\Shell.cpp): on from the
+             first launch, as the installer's is; off in Settings or in
+             Windows' Startup apps. -->
+        <desktop:Extension Category="windows.startupTask" Executable="Kabelpost.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="Kabelpost" Enabled="true" DisplayName="Kabelpost" />
+        </desktop:Extension>
+
+        <!-- kabelpost-mcp: what MCP clients start (DESIGN.md section 12).
+             Main.cpp tells it from Kabelpost.exe by the name it was run as. -->
+        <uap3:Extension Category="windows.appExecutionAlias" Executable="Kabelpost.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap3:AppExecutionAlias>
+            <desktop:ExecutionAlias Alias="kabelpost-mcp.exe" />
+          </uap3:AppExecutionAlias>
+        </uap3:Extension>
+
+        <!-- Email links: Kabelpost can be the default mail app. -->
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="mailto">
+            <uap:DisplayName>Kabelpost</uap:DisplayName>
+          </uap:Protocol>
+        </uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <!-- Mail servers, Microsoft sign-in, and model downloads when asked for. -->
+    <Capability Name="internetClient" />
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

@@ -1,0 +1,9 @@
+{
+  "name": "kabelpost-icon",
+  "private": true,
+  "description": "Draws the app's icon from brand/mark.svg (make-icon.mjs).",
+  "type": "module",
+  "dependencies": {
+    "@resvg/resvg-wasm": "2.6.2"
+  }
+}

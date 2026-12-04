@@ -1,0 +1,13 @@
+{
+  "name": "kabelpost-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && wrangler dev",
+    "deploy": "node build.mjs && node --env-file=../../nagel.se/deploy.env node_modules/wrangler/bin/wrangler.js deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.157.0"
+  }
+}

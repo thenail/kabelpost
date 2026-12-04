@@ -1,0 +1,604 @@
+{
+  "category": "Productivity",
+  "notesForCertification": "Kabelpost is a mail client that lives in the notification area. Started from Start, its window opens; to try it, add any IMAP account (an Outlook.com account signs in through Windows, Gmail through Google's sign-in). runFullTrust: Kabelpost is a desktop mail client built with WinUI 3 and Win32. It keeps a tray process that syncs mail over IMAP with its own TLS connections and serves MCP clients over stdio, which need a full-trust process.",
+  "title": "Kabelpost",
+  "copyright": "© 2026 nagel.se",
+  "privacyPolicy": "https://thenail.github.io/kabelpost/#privacy",
+  "website": "https://thenail.github.io/kabelpost/",
+  "supportContact": "https://thenail.github.io/kabelpost/#support",
+  "screenshots": [
+    "inbox-light.png",
+    "inbox-dark.png"
+  ],
+  "listings": {
+    "en-us": {
+      "short": "A minimal email client for Windows: every account in one place, and the latest mail on the taskbar.",
+      "description": [
+        "Kabelpost is email that looks like part of Windows. Your addresses are down the left side, as in Settings, each opening to its folders; one search box at the top searches every mailbox at once, and the latest mail is one click away on the taskbar.",
+        "It works with any IMAP account: Outlook.com and Microsoft 365 through the sign-in already on your PC, Gmail, iCloud, Yahoo and the rest with settings it finds itself. An address forwarded into another mailbox - your own domain, say - can be an address of its own, with its own Inbox and Sent.",
+        "AI apps you choose, such as Claude Desktop, can work with your mail through Kabelpost's MCP server - off until you turn it on, and only as far as you allow.",
+        "No account with us, no ads, no tracking."
+      ],
+      "features": [
+        "Looks like Windows Settings, light and dark",
+        "Every account in one place; Outlook.com without a password",
+        "Forwarded addresses as addresses of their own",
+        "Search across all mailboxes, and older mail on the server",
+        "The latest mail on the taskbar; optional notifications",
+        "MCP server for AI apps, with permissions you set",
+        "Undo send, and a history of what was done with Undo"
+      ],
+      "keywords": [
+        "email",
+        "mail",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "The first release.",
+      "captions": [
+        "Every address down the left, its folders under it, and the message beside the list.",
+        "Dark mode, with mail turned dark too."
+      ]
+    },
+    "sv": {
+      "short": "En enkel e-postapp för Windows: alla konton på ett ställe, och den senaste e-posten i aktivitetsfältet.",
+      "description": [
+        "Kabelpost är e-post som ser ut som en del av Windows. Dina adresser står längs vänsterkanten, som i Inställningar, och var och en öppnas till sina mappar. En sökruta högst upp söker i alla brevlådor på en gång, och den senaste e-posten finns ett klick bort i aktivitetsfältet.",
+        "Den fungerar med alla IMAP-konton: Outlook.com och Microsoft 365 via inloggningen som redan finns på datorn, Gmail, iCloud, Yahoo och resten med inställningar som den hittar själv. En adress som vidarebefordras till en annan brevlåda – din egen domän, till exempel – kan bli en egen adress, med egen Inkorg och egna Skickade.",
+        "AI-appar som du väljer, till exempel Claude Desktop, kan arbeta med din e-post via Kabelposts MCP-server – avstängd tills du slår på den, och bara så långt du tillåter.",
+        "Inget konto hos oss, ingen reklam, ingen spårning."
+      ],
+      "features": [
+        "Ser ut som Inställningar i Windows, ljust och mörkt",
+        "Alla konton på ett ställe; Outlook.com utan lösenord",
+        "Vidarebefordrade adresser som egna adresser",
+        "Sök i alla brevlådor, och i äldre e-post på servern",
+        "Den senaste e-posten i aktivitetsfältet; aviseringar om du vill",
+        "MCP-server för AI-appar, med behörigheter som du bestämmer",
+        "Ångra skicka, och en historik över det som gjorts, med Ångra"
+      ],
+      "keywords": [
+        "e-post",
+        "mejl",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "Den första versionen.",
+      "captions": [
+        "Alla adresser längs vänsterkanten, deras mappar under dem och meddelandet bredvid listan.",
+        "Mörkt läge, där även e-posten blir mörk."
+      ]
+    },
+    "da": {
+      "short": "En enkel mailapp til Windows: alle konti samlet ét sted og den nyeste mail på proceslinjen.",
+      "description": [
+        "Kabelpost er mail, der ser ud som en del af Windows. Dine adresser står i venstre side som i Indstillinger, og hver af dem åbner til sine mapper. Ét søgefelt øverst søger i alle postkasser på én gang, og den nyeste mail er ét klik væk på proceslinjen.",
+        "Den fungerer med alle IMAP-konti: Outlook.com og Microsoft 365 via det login, der allerede er på din pc, og Gmail, iCloud, Yahoo og resten med indstillinger, den selv finder. En adresse, der videresendes til en anden postkasse – dit eget domæne, for eksempel – kan blive en adresse for sig, med sin egen Indbakke og Sendt post.",
+        "AI-apps, du vælger, såsom Claude Desktop, kan arbejde med din mail via Kabelposts MCP-server – slået fra, indtil du slår den til, og kun så vidt du tillader.",
+        "Ingen konto hos os, ingen reklamer, ingen sporing."
+      ],
+      "features": [
+        "Ligner Indstillinger i Windows, lyst og mørkt",
+        "Alle konti ét sted; Outlook.com uden adgangskode",
+        "Videresendte adresser som adresser for sig",
+        "Søg i alle postkasser og i ældre mail på serveren",
+        "Den nyeste mail på proceslinjen; notifikationer, hvis du vil",
+        "MCP-server til AI-apps med tilladelser, du bestemmer",
+        "Fortryd afsendelse og en historik over det, der er gjort, med Fortryd"
+      ],
+      "keywords": [
+        "e-mail",
+        "mail",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "Den første udgave.",
+      "captions": [
+        "Alle adresser i venstre side, deres mapper under dem og beskeden ved siden af listen.",
+        "Mørk tilstand, hvor også mailen bliver mørk."
+      ]
+    },
+    "nb": {
+      "short": "En enkel e-postapp for Windows: alle kontoene på ett sted, og den nyeste e-posten på oppgavelinjen.",
+      "description": [
+        "Kabelpost er e-post som ser ut som en del av Windows. Adressene dine står langs venstre side, som i Innstillinger, og hver av dem åpnes til sine mapper. Én søkeboks øverst søker i alle postkasser på én gang, og den nyeste e-posten er ett klikk unna på oppgavelinjen.",
+        "Den fungerer med alle IMAP-kontoer: Outlook.com og Microsoft 365 gjennom påloggingen som allerede finnes på PC-en, og Gmail, iCloud, Yahoo og resten med innstillinger den finner selv. En adresse som videresendes til en annen postkasse – ditt eget domene, for eksempel – kan bli en egen adresse, med egen Innboks og Sendt.",
+        "AI-apper du velger, som Claude Desktop, kan jobbe med e-posten din gjennom Kabelposts MCP-server – av til du slår den på, og bare så langt du tillater.",
+        "Ingen konto hos oss, ingen reklame, ingen sporing."
+      ],
+      "features": [
+        "Ser ut som Innstillinger i Windows, lyst og mørkt",
+        "Alle kontoer på ett sted; Outlook.com uten passord",
+        "Videresendte adresser som egne adresser",
+        "Søk i alle postkasser, og i eldre e-post på serveren",
+        "Den nyeste e-posten på oppgavelinjen; varsler om du vil",
+        "MCP-server for AI-apper, med tillatelser du bestemmer",
+        "Angre sending, og en historikk over det som er gjort, med Angre"
+      ],
+      "keywords": [
+        "e-post",
+        "epost",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "Den første utgaven.",
+      "captions": [
+        "Alle adressene langs venstre side, mappene under dem og meldingen ved siden av listen.",
+        "Mørk modus, der også e-posten blir mørk."
+      ]
+    },
+    "fi": {
+      "short": "Yksinkertainen sähköpostisovellus Windowsille: kaikki tilit yhdessä paikassa ja uusin posti tehtäväpalkissa.",
+      "description": [
+        "Kabelpost on sähköpostia, joka näyttää osalta Windowsia. Osoitteesi ovat vasemmalla kuten Asetuksissa, ja jokainen avautuu kansioihinsa. Yksi hakukenttä ylhäällä hakee kaikista postilaatikoista kerralla, ja uusin posti on yhden napsautuksen päässä tehtäväpalkissa.",
+        "Se toimii kaikkien IMAP-tilien kanssa: Outlook.com ja Microsoft 365 tietokoneellasi jo olevan kirjautumisen kautta, Gmail, iCloud, Yahoo ja muut asetuksilla, jotka se löytää itse. Toiseen postilaatikkoon edelleenlähetetty osoite – vaikkapa oma verkkotunnuksesi – voi olla oma osoitteensa, jolla on omat Saapuneet- ja Lähetetyt-kansiot.",
+        "Valitsemasi tekoälysovellukset, kuten Claude Desktop, voivat käsitellä postiasi Kabelpostin MCP-palvelimen kautta – se on pois päältä, kunnes otat sen käyttöön, ja toimii vain sallimissasi rajoissa.",
+        "Ei tiliä meillä, ei mainoksia, ei seurantaa."
+      ],
+      "features": [
+        "Näyttää Windowsin Asetuksilta, vaaleana ja tummana",
+        "Kaikki tilit yhdessä paikassa; Outlook.com ilman salasanaa",
+        "Edelleenlähetetyt osoitteet omina osoitteinaan",
+        "Haku kaikista postilaatikoista ja palvelimen vanhemmasta postista",
+        "Uusin posti tehtäväpalkissa; ilmoitukset halutessasi",
+        "MCP-palvelin tekoälysovelluksille, määrittämilläsi oikeuksilla",
+        "Lähetyksen kumoaminen ja historia tehdystä, Kumoa-toiminnolla"
+      ],
+      "keywords": [
+        "sähköposti",
+        "posti",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "Ensimmäinen versio.",
+      "captions": [
+        "Kaikki osoitteet vasemmalla, niiden kansiot alla ja viesti luettelon vieressä.",
+        "Tumma tila, jossa myös posti näkyy tummana."
+      ]
+    },
+    "de": {
+      "short": "Ein schlichter E-Mail-Client für Windows: alle Konten an einem Ort und die neuesten Mails in der Taskleiste.",
+      "description": [
+        "Kabelpost ist E-Mail, die aussieht wie ein Teil von Windows. Ihre Adressen stehen links wie in den Einstellungen, und jede öffnet sich zu ihren Ordnern. Ein Suchfeld oben durchsucht alle Postfächer auf einmal, und die neueste Mail ist auf der Taskleiste nur einen Klick entfernt.",
+        "Kabelpost funktioniert mit jedem IMAP-Konto: Outlook.com und Microsoft 365 über die Anmeldung, die schon auf Ihrem PC ist, Gmail, iCloud, Yahoo und alle anderen mit Einstellungen, die es selbst findet. Eine Adresse, die in ein anderes Postfach weitergeleitet wird – etwa Ihre eigene Domain –, kann eine eigene Adresse sein, mit eigenem Posteingang und eigenen Gesendeten Elementen.",
+        "KI-Apps Ihrer Wahl, etwa Claude Desktop, können über den MCP-Server von Kabelpost mit Ihren Mails arbeiten – ausgeschaltet, bis Sie ihn einschalten, und nur so weit, wie Sie es erlauben.",
+        "Kein Konto bei uns, keine Werbung, kein Tracking."
+      ],
+      "features": [
+        "Sieht aus wie die Windows-Einstellungen, hell und dunkel",
+        "Alle Konten an einem Ort; Outlook.com ohne Kennwort",
+        "Weitergeleitete Adressen als eigene Adressen",
+        "Suche in allen Postfächern und in älteren Mails auf dem Server",
+        "Die neuesten Mails auf der Taskleiste; Benachrichtigungen nach Wunsch",
+        "MCP-Server für KI-Apps, mit Berechtigungen, die Sie festlegen",
+        "Senden rückgängig machen, und ein Verlauf des Erledigten mit Rückgängig"
+      ],
+      "keywords": [
+        "E-Mail",
+        "Mail",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "Die erste Version.",
+      "captions": [
+        "Alle Adressen links, ihre Ordner darunter und die Nachricht neben der Liste.",
+        "Dunkler Modus, in dem auch die Mails dunkel werden."
+      ]
+    },
+    "fr": {
+      "short": "Un client de messagerie épuré pour Windows : tous vos comptes au même endroit, et les derniers e-mails dans la barre des tâches.",
+      "description": [
+        "Kabelpost, c’est une messagerie qui ressemble à une partie de Windows. Vos adresses sont à gauche, comme dans les Paramètres, et chacune s’ouvre sur ses dossiers. Une seule zone de recherche en haut cherche dans toutes les boîtes aux lettres à la fois, et le dernier courrier est à un clic, dans la barre des tâches.",
+        "Il fonctionne avec tout compte IMAP : Outlook.com et Microsoft 365 grâce à la connexion déjà présente sur votre PC, Gmail, iCloud, Yahoo et les autres avec des paramètres qu’il trouve lui-même. Une adresse transférée vers une autre boîte – votre propre domaine, par exemple – peut devenir une adresse à part entière, avec sa propre Boîte de réception et ses propres Éléments envoyés.",
+        "Les applications d’IA que vous choisissez, comme Claude Desktop, peuvent travailler avec vos e-mails via le serveur MCP de Kabelpost – désactivé tant que vous ne l’activez pas, et seulement dans la mesure où vous l’autorisez.",
+        "Pas de compte chez nous, pas de publicité, pas de pistage."
+      ],
+      "features": [
+        "Ressemble aux Paramètres de Windows, en clair et en sombre",
+        "Tous vos comptes au même endroit ; Outlook.com sans mot de passe",
+        "Les adresses transférées comme des adresses à part entière",
+        "Recherche dans toutes les boîtes, et dans les anciens e-mails sur le serveur",
+        "Les derniers e-mails dans la barre des tâches ; notifications si vous le souhaitez",
+        "Serveur MCP pour les applications d’IA, avec les autorisations que vous fixez",
+        "Annulation de l’envoi, et un historique de ce qui a été fait, avec Annuler"
+      ],
+      "keywords": [
+        "e-mail",
+        "messagerie",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "La première version.",
+      "captions": [
+        "Toutes les adresses à gauche, leurs dossiers en dessous et le message à côté de la liste.",
+        "Le mode sombre, où les e-mails passent aussi en sombre."
+      ]
+    },
+    "es": {
+      "short": "Un cliente de correo sencillo para Windows: todas tus cuentas en un solo lugar y el correo más reciente en la barra de tareas.",
+      "description": [
+        "Kabelpost es correo que parece parte de Windows. Tus direcciones están a la izquierda, como en Configuración, y cada una se abre en sus carpetas. Un solo cuadro de búsqueda arriba busca en todos los buzones a la vez, y el correo más reciente está a un clic en la barra de tareas.",
+        "Funciona con cualquier cuenta IMAP: Outlook.com y Microsoft 365 con el inicio de sesión que ya tienes en el PC, y Gmail, iCloud, Yahoo y los demás con una configuración que encuentra por sí mismo. Una dirección reenviada a otro buzón —tu propio dominio, por ejemplo— puede ser una dirección propia, con su propia Bandeja de entrada y sus Elementos enviados.",
+        "Las aplicaciones de IA que elijas, como Claude Desktop, pueden trabajar con tu correo a través del servidor MCP de Kabelpost: desactivado hasta que lo actives, y solo hasta donde lo permitas.",
+        "Sin cuenta con nosotros, sin anuncios, sin seguimiento."
+      ],
+      "features": [
+        "Se parece a la Configuración de Windows, en claro y oscuro",
+        "Todas tus cuentas en un sitio; Outlook.com sin contraseña",
+        "Direcciones reenviadas como direcciones propias",
+        "Busca en todos los buzones y en el correo antiguo del servidor",
+        "El correo más reciente en la barra de tareas; notificaciones si quieres",
+        "Servidor MCP para aplicaciones de IA, con los permisos que tú decides",
+        "Deshacer envío, y un historial de lo hecho, con Deshacer"
+      ],
+      "keywords": [
+        "correo",
+        "email",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "La primera versión.",
+      "captions": [
+        "Todas las direcciones a la izquierda, sus carpetas debajo y el mensaje junto a la lista.",
+        "Modo oscuro, con el correo también en oscuro."
+      ]
+    },
+    "it": {
+      "short": "Un client di posta essenziale per Windows: tutti gli account in un unico posto e la posta più recente sulla barra delle applicazioni.",
+      "description": [
+        "Kabelpost è posta che sembra parte di Windows. I tuoi indirizzi sono a sinistra, come in Impostazioni, e ciascuno si apre sulle sue cartelle. Un'unica casella di ricerca in alto cerca in tutte le caselle di posta insieme, e la posta più recente è a un clic sulla barra delle applicazioni.",
+        "Funziona con qualsiasi account IMAP: Outlook.com e Microsoft 365 tramite l'accesso già presente sul PC, Gmail, iCloud, Yahoo e gli altri con impostazioni che trova da solo. Un indirizzo inoltrato a un'altra casella — il tuo dominio, per esempio — può diventare un indirizzo a sé, con la sua Posta in arrivo e la sua Posta inviata.",
+        "Le app di IA che scegli, come Claude Desktop, possono lavorare con la tua posta tramite il server MCP di Kabelpost, spento finché non lo attivi e solo nei limiti che consenti.",
+        "Nessun account presso di noi, nessuna pubblicità, nessun tracciamento."
+      ],
+      "features": [
+        "Sembra le Impostazioni di Windows, chiaro e scuro",
+        "Tutti gli account in un unico posto; Outlook.com senza password",
+        "Indirizzi inoltrati come indirizzi a sé",
+        "Ricerca in tutte le caselle e nella posta meno recente sul server",
+        "La posta più recente sulla barra delle applicazioni; notifiche se vuoi",
+        "Server MCP per le app di IA, con le autorizzazioni che decidi tu",
+        "Annulla invio, e una cronologia di ciò che è stato fatto, con Annulla"
+      ],
+      "keywords": [
+        "email",
+        "posta",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "La prima versione.",
+      "captions": [
+        "Tutti gli indirizzi a sinistra, le loro cartelle sotto e il messaggio accanto all'elenco.",
+        "Modalità scura, con anche la posta scura."
+      ]
+    },
+    "nl": {
+      "short": "Een eenvoudige e-mailapp voor Windows: al je accounts op één plek, en de nieuwste mail op de taakbalk.",
+      "description": [
+        "Kabelpost is e-mail die eruitziet als een deel van Windows. Je adressen staan links, zoals in Instellingen, en elk adres klapt open naar zijn mappen. Eén zoekvak bovenaan doorzoekt alle postvakken tegelijk, en de nieuwste mail is één klik verwijderd op de taakbalk.",
+        "Het werkt met elk IMAP-account: Outlook.com en Microsoft 365 via de aanmelding die al op je pc staat, Gmail, iCloud, Yahoo en de rest met instellingen die het zelf vindt. Een adres dat wordt doorgestuurd naar een ander postvak – je eigen domein bijvoorbeeld – kan een eigen adres zijn, met een eigen Postvak IN en Verzonden items.",
+        "AI-apps die je kiest, zoals Claude Desktop, kunnen met je mail werken via de MCP-server van Kabelpost – uit tot je hem aanzet, en alleen zover jij toestaat.",
+        "Geen account bij ons, geen advertenties, geen tracking."
+      ],
+      "features": [
+        "Ziet eruit als Instellingen van Windows, licht en donker",
+        "Al je accounts op één plek; Outlook.com zonder wachtwoord",
+        "Doorgestuurde adressen als eigen adressen",
+        "Zoeken in alle postvakken, en in oudere mail op de server",
+        "De nieuwste mail op de taakbalk; meldingen als je wilt",
+        "MCP-server voor AI-apps, met machtigingen die jij bepaalt",
+        "Verzenden ongedaan maken, en een geschiedenis van wat er is gedaan, met Ongedaan maken"
+      ],
+      "keywords": [
+        "e-mail",
+        "mail",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "De eerste versie.",
+      "captions": [
+        "Alle adressen links, hun mappen eronder en het bericht naast de lijst.",
+        "Donkere modus, waarin ook de mail donker wordt."
+      ]
+    },
+    "pl": {
+      "short": "Prosty klient poczty dla Windows: wszystkie konta w jednym miejscu, a najnowsza poczta na pasku zadań.",
+      "description": [
+        "Kabelpost to poczta, która wygląda jak część Windows. Twoje adresy są po lewej stronie, jak w Ustawieniach, a każdy rozwija się do swoich folderów. Jedno pole wyszukiwania u góry przeszukuje wszystkie skrzynki naraz, a najnowsza poczta jest jedno kliknięcie dalej na pasku zadań.",
+        "Działa z każdym kontem IMAP: Outlook.com i Microsoft 365 przez logowanie, które już jest na Twoim komputerze, a Gmail, iCloud, Yahoo i pozostałe z ustawieniami, które znajduje sam. Adres przekierowany do innej skrzynki – na przykład Twoja własna domena – może być osobnym adresem, z własną Skrzynką odbiorczą i Elementami wysłanymi.",
+        "Wybrane przez Ciebie aplikacje AI, takie jak Claude Desktop, mogą pracować z Twoją pocztą przez serwer MCP Kabelpost – wyłączony, dopóki go nie włączysz, i tylko w zakresie, na jaki pozwolisz.",
+        "Bez konta u nas, bez reklam, bez śledzenia."
+      ],
+      "features": [
+        "Wygląda jak Ustawienia Windows, w jasnym i ciemnym motywie",
+        "Wszystkie konta w jednym miejscu; Outlook.com bez hasła",
+        "Przekierowane adresy jako osobne adresy",
+        "Wyszukiwanie we wszystkich skrzynkach i w starszej poczcie na serwerze",
+        "Najnowsza poczta na pasku zadań; powiadomienia, jeśli chcesz",
+        "Serwer MCP dla aplikacji AI, z uprawnieniami, które ustalasz",
+        "Cofanie wysłania i historia wykonanych czynności z możliwością cofnięcia"
+      ],
+      "keywords": [
+        "poczta",
+        "e-mail",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "Pierwsze wydanie.",
+      "captions": [
+        "Wszystkie adresy po lewej, ich foldery pod nimi i wiadomość obok listy.",
+        "Tryb ciemny, w którym poczta też jest ciemna."
+      ]
+    },
+    "pt-br": {
+      "short": "Um cliente de email simples para Windows: todas as contas em um só lugar e os emails mais recentes na barra de tarefas.",
+      "description": [
+        "Kabelpost é email que parece parte do Windows. Seus endereços ficam à esquerda, como em Configurações, e cada um se abre em suas pastas. Uma única caixa de pesquisa no topo procura em todas as caixas de correio de uma vez, e o email mais recente está a um clique, na barra de tarefas.",
+        "Funciona com qualquer conta IMAP: Outlook.com e Microsoft 365 pelo login que já está no seu PC, e Gmail, iCloud, Yahoo e os demais com configurações que ele encontra sozinho. Um endereço encaminhado para outra caixa de correio — seu próprio domínio, por exemplo — pode ser um endereço próprio, com sua própria Caixa de Entrada e seus Itens Enviados.",
+        "Apps de IA que você escolher, como o Claude Desktop, podem trabalhar com seus emails pelo servidor MCP do Kabelpost — desligado até você ligá-lo, e só até onde você permitir.",
+        "Sem conta conosco, sem anúncios, sem rastreamento."
+      ],
+      "features": [
+        "Parece as Configurações do Windows, no claro e no escuro",
+        "Todas as contas em um só lugar; Outlook.com sem senha",
+        "Endereços encaminhados como endereços próprios",
+        "Pesquisa em todas as caixas de correio e em emails antigos no servidor",
+        "Os emails mais recentes na barra de tarefas; notificações se quiser",
+        "Servidor MCP para apps de IA, com as permissões que você define",
+        "Desfazer envio, e um histórico do que foi feito, com Desfazer"
+      ],
+      "keywords": [
+        "email",
+        "e-mail",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "A primeira versão.",
+      "captions": [
+        "Todos os endereços à esquerda, suas pastas embaixo e a mensagem ao lado da lista.",
+        "Modo escuro, com os emails também escuros."
+      ]
+    },
+    "pt-pt": {
+      "short": "Um cliente de email simples para Windows: todas as contas num só lugar e o email mais recente na barra de tarefas.",
+      "description": [
+        "O Kabelpost é email que parece fazer parte do Windows. Os seus endereços estão à esquerda, como nas Definições, e cada um abre-se nas suas pastas. Uma única caixa de pesquisa no topo procura em todas as caixas de correio de uma vez, e o email mais recente está a um clique, na barra de tarefas.",
+        "Funciona com qualquer conta IMAP: Outlook.com e Microsoft 365 através do início de sessão que já existe no seu PC, e Gmail, iCloud, Yahoo e os restantes com definições que encontra sozinho. Um endereço reencaminhado para outra caixa de correio — o seu próprio domínio, por exemplo — pode ser um endereço próprio, com a sua própria Caixa de Entrada e Itens Enviados.",
+        "As aplicações de IA que escolher, como o Claude Desktop, podem trabalhar com o seu email através do servidor MCP do Kabelpost — desligado até o ligar, e só até onde o permitir.",
+        "Sem conta connosco, sem anúncios, sem rastreio."
+      ],
+      "features": [
+        "Parece as Definições do Windows, em claro e escuro",
+        "Todas as contas num só sítio; Outlook.com sem palavra-passe",
+        "Endereços reencaminhados como endereços próprios",
+        "Pesquisa em todas as caixas de correio e no email antigo do servidor",
+        "O email mais recente na barra de tarefas; notificações se quiser",
+        "Servidor MCP para aplicações de IA, com as permissões que definir",
+        "Anular envio, e um histórico do que foi feito, com Anular"
+      ],
+      "keywords": [
+        "email",
+        "correio",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "A primeira versão.",
+      "captions": [
+        "Todos os endereços à esquerda, as suas pastas por baixo e a mensagem ao lado da lista.",
+        "Modo escuro, com o email também escuro."
+      ]
+    },
+    "tr": {
+      "short": "Windows için sade bir e-posta uygulaması: tüm hesaplar tek bir yerde, en yeni postalar görev çubuğunda.",
+      "description": [
+        "Kabelpost, Windows'un bir parçası gibi görünen e-postadır. Adresleriniz Ayarlar'daki gibi solda durur ve her biri klasörlerine açılır. Üstteki tek arama kutusu tüm posta kutularında aynı anda arar; en son posta ise görev çubuğunda bir tık uzağınızdadır.",
+        "Her IMAP hesabıyla çalışır: Outlook.com ve Microsoft 365, bilgisayarınızda zaten olan oturum açma ile; Gmail, iCloud, Yahoo ve diğerleri, kendi bulduğu ayarlarla. Başka bir posta kutusuna yönlendirilen bir adres – örneğin kendi alan adınız – kendi Gelen Kutusu ve Gönderilmiş Öğeleri olan ayrı bir adres olabilir.",
+        "Seçtiğiniz yapay zekâ uygulamaları, örneğin Claude Desktop, Kabelpost'un MCP sunucusu üzerinden postanızla çalışabilir – siz açana kadar kapalıdır ve yalnızca izin verdiğiniz kadar çalışır.",
+        "Bizde hesap yok, reklam yok, izleme yok."
+      ],
+      "features": [
+        "Windows Ayarları gibi görünür, açık ve koyu",
+        "Tüm hesaplar tek yerde; Outlook.com için parola gerekmez",
+        "Yönlendirilen adresler ayrı adresler olarak",
+        "Tüm posta kutularında ve sunucudaki eski postalarda arama",
+        "Görev çubuğunda en son posta; isterseniz bildirimler",
+        "Yapay zekâ uygulamaları için, izinlerini sizin belirlediğiniz MCP sunucusu",
+        "Göndermeyi geri alma ve yapılanların geri alınabilir geçmişi"
+      ],
+      "keywords": [
+        "e-posta",
+        "posta",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "İlk sürüm.",
+      "captions": [
+        "Solda tüm adresler, altlarında klasörleri ve listenin yanında ileti.",
+        "Koyu mod; posta da koyu görünür."
+      ]
+    },
+    "ru": {
+      "short": "Простой почтовый клиент для Windows: все учётные записи в одном месте, а свежая почта — на панели задач.",
+      "description": [
+        "Kabelpost — это почта, которая выглядит как часть Windows. Ваши адреса находятся слева, как в Параметрах, и каждый раскрывается в свои папки. Одно поле поиска сверху ищет во всех почтовых ящиках сразу, а самая свежая почта — в одном щелчке на панели задач.",
+        "Он работает с любой учётной записью IMAP: Outlook.com и Microsoft 365 — через вход, который уже есть на компьютере, Gmail, iCloud, Yahoo и остальные — с параметрами, которые он находит сам. Адрес, пересылаемый в другой ящик, — например, ваш собственный домен — может стать отдельным адресом со своими папками «Входящие» и «Отправленные».",
+        "Выбранные вами приложения ИИ, например Claude Desktop, могут работать с вашей почтой через MCP-сервер Kabelpost — он выключен, пока вы его не включите, и работает только в разрешённых вами пределах.",
+        "Никакой учётной записи у нас, никакой рекламы, никакого отслеживания."
+      ],
+      "features": [
+        "Выглядит как Параметры Windows, в светлой и тёмной теме",
+        "Все учётные записи в одном месте; Outlook.com без пароля",
+        "Пересылаемые адреса как отдельные адреса",
+        "Поиск во всех ящиках и в старой почте на сервере",
+        "Свежая почта на панели задач; уведомления по желанию",
+        "MCP-сервер для приложений ИИ с разрешениями, которые задаёте вы",
+        "Отмена отправки и журнал выполненных действий с возможностью отмены"
+      ],
+      "keywords": [
+        "почта",
+        "электронная почта",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "Первый выпуск.",
+      "captions": [
+        "Все адреса слева, их папки под ними и письмо рядом со списком.",
+        "Тёмная тема, в которой и почта становится тёмной."
+      ]
+    },
+    "ja": {
+      "short": "Windows 用のシンプルなメール アプリ。すべてのアカウントを 1 か所にまとめ、最新のメールはタスク バーから。",
+      "description": [
+        "Kabelpost は、Windows の一部のように見えるメールです。アドレスは設定と同じように左側に並び、それぞれを開くとフォルダーが表示されます。上部の検索ボックスひとつですべてのメールボックスをまとめて検索でき、最新のメールはタスク バーからワン クリックで確認できます。",
+        "どの IMAP アカウントにも対応しています。Outlook.com と Microsoft 365 は PC にすでにあるサインインで、Gmail、iCloud、Yahoo などは自動で見つけた設定で使えます。別のメールボックスに転送されているアドレス (たとえば独自ドメイン) も、専用の受信トレイと送信済みアイテムを持つ独立したアドレスにできます。",
+        "Claude Desktop など、あなたが選んだ AI アプリは Kabelpost の MCP サーバーを通じてメールを扱えます。オンにするまではオフで、許可した範囲だけです。",
+        "アカウント登録なし、広告なし、追跡なし。"
+      ],
+      "features": [
+        "Windows の設定のような見た目、ライトとダーク",
+        "すべてのアカウントを 1 か所に。Outlook.com はパスワード不要",
+        "転送されたアドレスを独立したアドレスとして",
+        "すべてのメールボックスと、サーバー上の古いメールを検索",
+        "タスク バーに最新のメール。通知は必要に応じて",
+        "AI アプリ向けの MCP サーバー。権限はあなたが設定",
+        "送信の取り消しと、取り消しできる操作の履歴"
+      ],
+      "keywords": [
+        "メール",
+        "電子メール",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "最初のリリースです。",
+      "captions": [
+        "左側にすべてのアドレス、その下にフォルダー、一覧の横にメッセージ。",
+        "ダーク モード。メールもダークで表示されます。"
+      ]
+    },
+    "ko": {
+      "short": "Windows용 간결한 메일 앱. 모든 계정을 한곳에서, 최신 메일은 작업 표시줄에서.",
+      "description": [
+        "Kabelpost는 Windows의 일부처럼 보이는 메일입니다. 주소는 설정에서처럼 왼쪽에 있고, 각 주소를 열면 폴더가 나옵니다. 위쪽의 검색 상자 하나로 모든 사서함을 한 번에 검색하고, 최신 메일은 작업 표시줄에서 한 번 클릭으로 볼 수 있습니다.",
+        "모든 IMAP 계정에서 작동합니다. Outlook.com과 Microsoft 365는 PC에 이미 있는 로그인으로, Gmail, iCloud, Yahoo 등은 스스로 찾은 설정으로 연결합니다. 다른 사서함으로 전달되는 주소(예: 내 도메인)도 자체 받은 편지함과 보낸 편지함을 가진 별도의 주소로 만들 수 있습니다.",
+        "Claude Desktop 같은 원하는 AI 앱은 Kabelpost의 MCP 서버를 통해 메일을 다룰 수 있습니다. 켜기 전까지는 꺼져 있고, 허용한 범위까지만 작동합니다.",
+        "회원 가입도, 광고도, 추적도 없습니다."
+      ],
+      "features": [
+        "Windows 설정 같은 모습, 밝은 테마와 어두운 테마",
+        "모든 계정을 한곳에서. Outlook.com은 암호 없이",
+        "전달된 주소를 별도의 주소로",
+        "모든 사서함과 서버의 이전 메일 검색",
+        "작업 표시줄의 최신 메일, 원하면 알림도",
+        "AI 앱을 위한 MCP 서버, 권한은 직접 설정",
+        "보내기 취소와 실행 취소할 수 있는 작업 기록"
+      ],
+      "keywords": [
+        "메일",
+        "이메일",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "첫 번째 릴리스입니다.",
+      "captions": [
+        "왼쪽에 모든 주소, 그 아래 폴더, 목록 옆에 메시지.",
+        "어두운 모드, 메일도 어둡게 표시됩니다."
+      ]
+    },
+    "zh-hans": {
+      "short": "一款简洁的 Windows 邮件应用：所有账户集中在一处，最新邮件就在任务栏上。",
+      "description": [
+        "Kabelpost 是看起来像 Windows 一部分的邮件。你的地址像在“设置”中一样排列在左侧，每个地址都可以展开到它的文件夹。顶部的一个搜索框可以同时搜索所有邮箱，最新的邮件在任务栏上一键即达。",
+        "它适用于任何 IMAP 帐户：Outlook.com 和 Microsoft 365 使用电脑上已有的登录，Gmail、iCloud、Yahoo 等则使用它自己找到的设置。转发到另一个邮箱的地址（例如你自己的域名）可以成为一个独立的地址，拥有自己的收件箱和已发送邮件。",
+        "你选择的 AI 应用（例如 Claude Desktop）可以通过 Kabelpost 的 MCP 服务器处理你的邮件——在你开启之前它处于关闭状态，并且只在你允许的范围内工作。",
+        "无需在我们这里注册帐户，没有广告，没有跟踪。"
+      ],
+      "features": [
+        "外观如同 Windows 设置，支持浅色和深色",
+        "所有帐户集中一处；Outlook.com 无需密码",
+        "转发地址作为独立地址",
+        "搜索所有邮箱以及服务器上的旧邮件",
+        "任务栏上的最新邮件；可选通知",
+        "面向 AI 应用的 MCP 服务器，权限由你设定",
+        "撤消发送，以及可撤消的操作历史记录"
+      ],
+      "keywords": [
+        "邮件",
+        "电子邮件",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "首个版本。",
+      "captions": [
+        "左侧是所有地址，下方是它们的文件夹，邮件显示在列表旁边。",
+        "深色模式，邮件也会变成深色。"
+      ]
+    },
+    "zh-hant": {
+      "short": "一款簡潔的 Windows 郵件應用程式：所有帳戶集中在一處，最新郵件就在工作列上。",
+      "description": [
+        "Kabelpost 是看起來像 Windows 一部分的郵件。你的地址像在「設定」中一樣排列在左側，每個地址都可以展開到它的資料夾。頂端的一個搜尋方塊可以同時搜尋所有信箱，最新的郵件在工作列上按一下即可查看。",
+        "它適用於任何 IMAP 帳戶：Outlook.com 和 Microsoft 365 使用電腦上已有的登入，Gmail、iCloud、Yahoo 等則使用它自行找到的設定。轉寄到另一個信箱的地址（例如你自己的網域）可以成為獨立的地址，擁有自己的收件匣和寄件備份。",
+        "你選擇的 AI 應用程式（例如 Claude Desktop）可以透過 Kabelpost 的 MCP 伺服器處理你的郵件——在你開啟之前它是關閉的，而且只在你允許的範圍內運作。",
+        "不需要在我們這裡註冊帳戶，沒有廣告，沒有追蹤。"
+      ],
+      "features": [
+        "外觀如同 Windows 設定，支援淺色和深色",
+        "所有帳戶集中一處；Outlook.com 不需密碼",
+        "轉寄地址作為獨立地址",
+        "搜尋所有信箱以及伺服器上的舊郵件",
+        "工作列上的最新郵件；可選擇通知",
+        "供 AI 應用程式使用的 MCP 伺服器，權限由你設定",
+        "復原傳送，以及可復原的動作記錄"
+      ],
+      "keywords": [
+        "郵件",
+        "電子郵件",
+        "IMAP",
+        "Outlook",
+        "Gmail",
+        "MCP"
+      ],
+      "releaseNotes": "第一個版本。",
+      "captions": [
+        "左側是所有地址，下方是它們的資料夾，郵件顯示在清單旁邊。",
+        "深色模式，郵件也會變成深色。"
+      ]
+    }
+  }
+}

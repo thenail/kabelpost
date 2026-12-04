@@ -1,0 +1,31 @@
+#include "AppIcon.h"
+
+// A placeholder drawn by tools\make-icon.ps1 until the real icon (M9).
+IDI_APP ICON "Assets/Kabelpost.ico"
+
+// The name Windows shows for the exe: Task Manager, the startup apps list,
+// and the file's properties. Without it they fall back to "Kabelpost.exe".
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Kabelpost"
+            VALUE "ProductName", "Kabelpost"
+            VALUE "CompanyName", "nagel.se"
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "ProductVersion", "1.0.0.0"
+            VALUE "OriginalFilename", "Kabelpost.exe"
+            VALUE "InternalName", "Kabelpost"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

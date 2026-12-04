@@ -1,0 +1,10 @@
+namespace Kabelpost
+{
+    /// Writing a message (DESIGN.md section 10): in the main window, where
+    /// the message being read would be, as in the new Outlook.
+    [default_interface]
+    runtimeclass ComposePanel : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        ComposePanel();
+    }
+}

@@ -1,0 +1,56 @@
+<!-- {"title": "Integritet - Kabelpost", "description": "Vad Kabelpost gör med din e-post och dina uppgifter: de stannar på din dator."} -->
+    <h1>Integritet</h1>
+    <p class="lead">Din e-post stannar mellan dig, din dator och din e-postleverantör. Kabelpost har inget konto hos oss, ingen statistik och ingen spårning, och skickar aldrig något till utvecklaren.</p>
+    <p class="meta">Senast uppdaterad 13 november 2026</p>
+
+    <h2>Vem vi är</h2>
+    <p>Kabelpost görs av nagel.se i Sverige. Frågor om den här beskrivningen eller dina uppgifter: <a href="mailto:kabelpost@nagel.se">kabelpost@nagel.se</a>.</p>
+
+    <h2>Vad vi samlar in</h2>
+    <p>Ingenting. Kabelpost har ingen telemetri, ingen kraschrapportering som skickas hem, ingen reklam och inga användarkonton. Vi kan inte se vem som använder Kabelpost, hur, eller vad någons e-post innehåller.</p>
+
+    <h2>Det här stannar på din dator</h2>
+    <ul>
+      <li><strong>Din e-post.</strong> Kabelpost sparar en kopia av dina meddelanden i en databas i din Windows-profil, så att den fungerar utan nätverk och sökningen går snabbt. Du väljer om allt sparas eller bara de senaste månaderna.</li>
+      <li><strong>Din kalender.</strong> Kabelpost sparar en kopia av dina kalendrars händelser, från två månader bakåt till ett år framåt, i samma databas, så att kalendern fungerar utan nätverk.</li>
+      <li><strong>Lösenord och inloggningstokens</strong> sparas i Windows Autentiseringshanteraren, skyddade av ditt Windows-konto - aldrig i Kabelposts egna filer.</li>
+      <li><strong>Inställningar</strong>, till exempel vilka adresser som visas i aktivitetsfältets panel, sparas i en fil i din Windows-profil.</li>
+      <li><strong>Assistenten.</strong> Kabelposts assistent använder en språkmodell som körs på din egen dator, i en egen process som avslutas när du lämnar fönstret. Din e-post skickas aldrig till någon AI-tjänst, varken vår eller någon annans.</li>
+    </ul>
+
+    <h2>Vem Kabelpost pratar med</h2>
+    <p>Kabelpost ansluter bara till följande, alltid krypterat:</p>
+    <ul>
+      <li><strong>Dina e-postleverantörers servrar</strong>, för att hämta, ordna och skicka din e-post. Vad de gör med den regleras av deras egna integritetspolicyer.</li>
+      <li><strong>Microsoft</strong>, när du använder ett Microsoft-konto (Outlook.com, Hotmail, Microsoft 365). Du loggar in via Windows, eller på Microsofts egen sida i webbläsaren; Kabelpost får en token för din brevlåda och kalender och ser aldrig ditt lösenord. Du kan när som helst ta tillbaka Kabelposts åtkomst på <a href="https://microsoft.com/consent">microsoft.com/consent</a>.</li>
+      <li><strong>Google</strong>, när du loggar in på ett Gmail- eller Google Workspace-konto på Googles sida i stället för att använda ett applösenord. Kabelpost får en token för din brevlåda, din kalender och din adress, och ser aldrig ditt lösenord. Du kan när som helst ta tillbaka Kabelposts åtkomst på <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
+      <li><strong>Yahoo</strong>, på samma sätt, när du loggar in på ett Yahoo- eller AOL-konto på Yahoos sida.</li>
+      <li><strong>Hugging Face</strong> (huggingface.co), bara när du själv väljer att ladda ner en språkmodell under Inställningar. Som vid all nedladdning ser servern den kommer från din IP-adress; inget annat skickas.</li>
+      <li><strong>Automatisk inställning</strong>, bara medan du lägger till ett konto och bara om Kabelpost inte redan känner till leverantören: den kan slå upp din e-postdomäns egna inställningar och Mozilla Thunderbirds öppna databas över e-postleverantörer (autoconfig.thunderbird.net). Bara domännamnet skickas - delen efter @ - aldrig din adress eller ditt lösenord.</li>
+      <li><strong>Kalenderflöden</strong> (<code>.ics</code>- eller <code>webcal://</code>-adresser), bara de du själv prenumererar på, för att hämta deras händelser. Inga cookies eller inloggningsuppgifter skickas med, och adresserna skrivs aldrig i Kabelposts loggar.</li>
+      <li><strong>En server för utgående e-post</strong>, bara om du själv ställer in en för en vidarebefordrad adress.</li>
+    </ul>
+    <p>Bilder i e-post som hämtas från internet blockeras tills du tillåter dem, eftersom hämtningen berättar för avsändaren att du har öppnat meddelandet. Länkar öppnas i din egen webbläsare.</p>
+
+    <h2>Rapportera ett svar</h2>
+    <p>Under vart och ett av assistentens svar finns <em>Rapportera</em>. Det öppnar ett nytt meddelande i Kabelpost till kabelpost@nagel.se med din fråga och svaret, som du kan läsa och ändra. Det skickas bara om du skickar det, som all annan e-post. Det du skickar används bara för att göra assistentens svar bättre och tas bort om du ber om det.</p>
+
+    <h2>Andra AI-appar (MCP)</h2>
+    <p>Kabelpost kan låta AI-appar på din dator, till exempel Claude Desktop, läsa din e-post via Model Context Protocol. Det är avstängt tills du slår på det, och du väljer vilka adresser de får se och om de får ordna eller skicka e-post. När du har anslutit en sådan app regleras vad den gör med din e-post - även om den skickar den till sin egen tjänst på nätet - av den appens villkor och integritetspolicy, inte av våra. Din kalender görs inte tillgänglig för dem.</p>
+
+    <h2>E-post och kalendrar från Google-konton</h2>
+    <p>När du loggar in med Google ber Kabelpost om åtkomst till din Gmail (behörigheten <code>https://mail.google.com/</code>, som IMAP och SMTP kräver) och din e-postadress. Åtkomsten används bara för att visa, söka i, ordna och skicka din e-post i Kabelpost på din dator, så som du ber om. E-posten sparas bara på din dator, enligt ovan, och inget av den når oss. Den används inte för reklam, säljs inte och används inte för att träna AI-modeller. Den lämnas bara vidare dit du själv väljer: till en AI-app som du själv ansluter, enligt ovan.</p>
+    <p>Kabelpost ber också om åtkomst till din Google-kalender: listan över dina kalendrar (<code>calendar.calendarlist.readonly</code>) och deras händelser, för att visa dem och för att lägga till, ändra eller ta bort händelser när du gör det i Kabelpost (<code>calendar.events</code>). Händelserna sparas bara på din dator, inget av dem når oss, och de lämnas aldrig vidare - inte till oss, inte till annonsörer, inte till AI-appar och inte för att träna AI-modeller.</p>
+    <p>Kabelposts användning och överföring av information från Googles API:er följer <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, inklusive kraven på begränsad användning (Limited Use).</p>
+
+    <h2>Microsoft Store</h2>
+    <p>Om du installerar Kabelpost från Microsoft Store sköter Microsoft nedladdning och uppdateringar enligt sin egen <a href="https://privacy.microsoft.com/sv-se/privacystatement">integritetspolicy</a>.</p>
+
+    <h2>Ta bort dina uppgifter</h2>
+    <p>När du avinstallerar Kabelpost tas appen bort. För att ta bort allt den har sparat tar du också bort mapparna <code>%LOCALAPPDATA%\Kabelpost</code> och <code>%APPDATA%\Kabelpost</code>, tar bort posterna för "Kabelpost" i Windows Autentiseringshanteraren och tar tillbaka Kabelposts åtkomst på <a href="https://microsoft.com/consent">microsoft.com/consent</a>, <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a> eller i ditt Yahoo-kontos säkerhetsinställningar. Själva e-posten finns kvar hos din e-postleverantör.</p>
+
+    <h2>Dina rättigheter</h2>
+    <p>Eftersom vi inte har några personuppgifter om dig finns det inget för oss att visa, rätta eller radera. Om du tror något annat, eller har frågor, skriv till <a href="mailto:kabelpost@nagel.se">kabelpost@nagel.se</a>. Du kan också vända dig till Integritetsskyddsmyndigheten (<a href="https://www.imy.se/">IMY</a>).</p>
+
+    <h2>Ändringar</h2>
+    <p>Om Kabelposts hantering av uppgifter ändras, ändras den här sidan först, med nytt datum överst.</p>

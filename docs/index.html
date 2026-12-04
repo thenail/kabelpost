@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kabelpost</title>
+<meta name="description" content="Kabelpost is a minimal email client for Windows: every account in one place, and the latest mail on the taskbar. For Windows 10 and 11.">
+<meta property="og:title" content="Kabelpost: email that looks like part of Windows">
+<meta property="og:description" content="Every account in one place, one search across all mailboxes, and the latest mail on the taskbar. For Windows 10 and 11.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thenail.github.io/kabelpost/">
+<link rel="icon" type="image/png" href="img/icon.png">
+<style>
+  :root {
+    --bg: #f3f3f3;
+    --surface: #ffffff;
+    --ink: #1b1b1b;
+    --ink-soft: #5d5d5d;
+    --line: #e5e5e5;
+    --accent: #005fb8;
+    --accent-ink: #ffffff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 8px 24px rgba(0, 0, 0, .07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1f1f1f;
+      --surface: #2b2b2b;
+      --ink: #f3f3f3;
+      --ink-soft: #b4b4b4;
+      --line: #3a3a3a;
+      --accent: #60cdff;
+      --accent-ink: #000000;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; }
+  header { text-align: center; margin-bottom: 40px; }
+  header img { width: 88px; height: 88px; }
+  h1 { font: 600 40px/1.15 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; margin: 12px 0 8px; }
+  .lead { font-size: 19px; color: var(--ink-soft); margin: 0 auto 24px; max-width: 34em; }
+  .button {
+    display: inline-block; padding: 10px 22px; border-radius: 6px;
+    background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600;
+  }
+  .button:hover { opacity: .9; }
+  .shot { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow); margin: 8px 0 40px; }
+  section {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: var(--shadow); padding: 8px 28px 20px; margin-bottom: 24px;
+  }
+  h2 { font-size: 20px; font-weight: 600; margin: 20px 0 8px; }
+  h3 { font-size: 16px; font-weight: 600; margin: 18px 0 4px; }
+  ul { padding-left: 1.2em; margin: 0; }
+  li { margin: 6px 0; }
+  p { margin: 8px 0; }
+  .soft { color: var(--ink-soft); }
+  a { color: var(--accent); }
+  footer { text-align: center; color: var(--ink-soft); font-size: 14px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="img/icon.png" alt="">
+    <h1>Kabelpost</h1>
+    <p class="lead">A minimal email client for Windows: every account in one place, and the latest mail on the taskbar.</p>
+    <a class="button" href="https://apps.microsoft.com/detail/9N7J0WP9VJRK">Get it from the Microsoft Store</a>
+  </header>
+
+  <img class="shot" src="img/inbox.png" alt="Kabelpost's window: addresses down the left, the Inbox in the middle, a message on the right">
+
+  <section>
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>Looks like part of Windows.</strong> Your addresses are down the left side, as in Settings, each opening to its folders. Light and dark, as Windows is.</li>
+      <li><strong>Every account in one place.</strong> Any IMAP account: Outlook.com and Microsoft 365 through the sign-in already on your PC, Gmail, iCloud, Yahoo and the rest with settings it finds itself.</li>
+      <li><strong>Forwarded addresses as addresses of their own.</strong> An address forwarded into another mailbox, your own domain say, can have its own Inbox and Sent.</li>
+      <li><strong>One search for everything.</strong> One box at the top searches every mailbox at once, and older mail still on the server.</li>
+      <li><strong>The latest mail on the taskbar.</strong> One click away, with notifications if you want them.</li>
+      <li><strong>Undo.</strong> Undo send, and a history of what was done that you can undo.</li>
+      <li><strong>For AI apps.</strong> An MCP server lets AI apps you choose, such as Claude Desktop, work with your mail: off until you turn it on, and only as far as you allow.</li>
+    </ul>
+    <p class="soft">For Windows 11, and Windows 10 from version 1809. No administrator rights needed. In 19 languages.</p>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy</h2>
+    <p>Your mail stays between you, your PC and your mail provider. Kabelpost has no account with us, no analytics and no tracking, and it never sends anything to its developer.</p>
+    <p class="soft">Last updated 4 December 2026</p>
+
+    <h3>What we collect</h3>
+    <p>Nothing. Kabelpost has no telemetry, no crash reporting that phones home, no advertising and no user accounts. We cannot see who uses it, how, or what is in anyone's mail.</p>
+
+    <h3>What stays on your computer</h3>
+    <ul>
+      <li><strong>Your mail.</strong> Kabelpost keeps a copy of your messages in a database in your Windows profile, so that it works offline and search is fast. You choose whether it keeps everything or only recent months.</li>
+      <li><strong>Your calendar.</strong> Kabelpost keeps a copy of your calendars' events, from two months back to a year ahead, in the same database, so that the calendar works offline.</li>
+      <li><strong>Passwords and sign-in tokens</strong> are kept in Windows Credential Manager, protected by your Windows account, never in Kabelpost's own files.</li>
+      <li><strong>Settings</strong>, such as which addresses appear in the taskbar panel, are kept in a file in your Windows profile.</li>
+    </ul>
+
+    <h3>Who Kabelpost talks to</h3>
+    <p>Kabelpost connects only to these, always over an encrypted connection:</p>
+    <ul>
+      <li><strong>Your mail providers' servers</strong>, to fetch, organise and send your mail. What they do with it is covered by their own privacy policies.</li>
+      <li><strong>Microsoft</strong>, when you use a Microsoft account (Outlook.com, Hotmail, Microsoft 365). You sign in through Windows, or on Microsoft's own page in your web browser; Kabelpost receives a token for your mailbox and calendar and never sees your password. You can withdraw Kabelpost's access at any time at <a href="https://microsoft.com/consent">microsoft.com/consent</a>.</li>
+      <li><strong>Google</strong>, when you sign in to a Gmail or Google Workspace account on Google's page instead of using an app password. Kabelpost receives a token for your mailbox, your calendar and your address, and never sees your password. You can withdraw Kabelpost's access at any time at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
+      <li><strong>Yahoo</strong>, in the same way, when you sign in to a Yahoo or AOL account on Yahoo's page.</li>
+      <li><strong>Automatic setup</strong>, only while you add an account, and only if a provider is not already known to Kabelpost: it may look up your mail domain's own setup information and Mozilla Thunderbird's public database of mail providers (autoconfig.thunderbird.net). Only the domain name is sent, the part after the @, never your address or password.</li>
+      <li><strong>Calendar feeds</strong> (.ics or webcal:// addresses), only those you subscribe to yourself, to fetch their events. No cookies or sign-in details are sent with them, and their addresses are never written to Kabelpost's logs.</li>
+      <li><strong>An outgoing mail relay</strong>, only if you set one up yourself for a forwarded address.</li>
+    </ul>
+    <p>Pictures in emails that are loaded from the internet are blocked until you allow them, because loading them tells the sender that you opened the message. Links open in your own web browser.</p>
+
+    <h3>Connecting other AI apps (MCP)</h3>
+    <p>Kabelpost can let AI apps on your PC, such as Claude Desktop, read your mail through the Model Context Protocol. This is off until you turn it on, and you choose which addresses they can see and whether they may organise or send mail. Once you connect such an app, what it does with your mail, including sending it to its own online service, is governed by that app's terms and privacy policy, not ours. Your calendar is not offered to them.</p>
+
+    <h3>Mail and calendars from Google accounts</h3>
+    <p>When you sign in with Google, Kabelpost asks for access to your Gmail (the https://mail.google.com/ permission, which is what IMAP and SMTP need) and your email address. It uses that access only to show, search, organise and send your mail in Kabelpost on your PC, as you ask it to. The mail is kept only on your PC, as described above, and nothing from it reaches us. It is not used for advertising, it is not sold, and it is not used to train AI models. It is passed on only where you choose to: to an AI app you connect yourself, as described above.</p>
+    <p>Kabelpost also asks for access to your Google Calendar: the list of your calendars (calendar.calendarlist.readonly), and their events, to show them and to add, change or delete events when you do so in Kabelpost (calendar.events). The events are kept only on your PC, nothing from them reaches us, and they are never passed on: not to us, not to advertisers, not to AI apps and not to train AI models.</p>
+    <p>Kabelpost's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+    <h3>Microsoft Store</h3>
+    <p>If you install Kabelpost from the Microsoft Store, Microsoft handles the download and updates under its own privacy statement.</p>
+
+    <h3>Removing your data</h3>
+    <p>Uninstalling Kabelpost removes the app. To remove everything it kept, also delete the folders %LOCALAPPDATA%\Kabelpost and %APPDATA%\Kabelpost, remove the "Kabelpost" entries in Windows Credential Manager, and withdraw Kabelpost's access at microsoft.com/consent, myaccount.google.com/connections or in your Yahoo account's security settings. Your mail itself stays with your mail provider.</p>
+
+    <h3>Who we are, and your rights</h3>
+    <p>Kabelpost is made by nagel.se in Sweden. Because we hold no personal data about you, there is nothing for us to show, correct or delete. If you think otherwise, or have any question about this statement, write to <a href="mailto:kabelpost@nagel.se">kabelpost@nagel.se</a>. You can also complain to the Swedish Authority for Privacy Protection (IMY).</p>
+    <p>If Kabelpost's handling of data changes, this section changes first, with a new date at the top.</p>
+  </section>
+
+  <section id="support">
+    <h2>Support</h2>
+    <p>Found a problem, or have an idea? <a href="https://github.com/thenail/kabelpost/issues">Open an issue on GitHub</a>.</p>
+  </section>
+
+  <footer>Kabelpost &middot; <a href="#privacy">Privacy</a> &middot; <a href="#support">Support</a></footer>
+</main>
+</body>
+</html>

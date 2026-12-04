@@ -1,0 +1,17 @@
+namespace Kabelpost
+{
+    /// Adding an account (DESIGN.md section 13): Microsoft accounts on this
+    /// PC, or any address - its settings looked up, a password or Microsoft
+    /// sign-in, the server settings to adjust if needed.
+    [default_interface]
+    runtimeclass AddAccountPage : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        AddAccountPage();
+
+        /// Back to the start, empty: shown again, or an account was added.
+        void Reset();
+
+        /// Starts with this address, as if typed and Continue pressed.
+        void Begin(String address);
+    }
+}

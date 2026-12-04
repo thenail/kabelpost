@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A message being written (DESIGN.md section 10), in the main window where
+    a message is read. Send and what goes with it along the top, Close at the
+    end of it, the addresses and subject on a card as Settings groups its
+    settings, then the text on a white page - mail is written for one - with
+    its few formatting buttons above it, and the attachments below.
+-->
+<UserControl
+    x:Class="Kabelpost.ComposePanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid x:Name="Root" AllowDrop="True">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- As tall as the message list's heading, so the cards below start level -->
+        <Grid x:Name="ActionRow" Grid.Row="1" Padding="4,0,4,10" ColumnSpacing="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <!-- Narrower, "Draft saved" goes first, then Attach and Discard keep only their icons;
+             level with the list's New mail button (AlignTo) -->
+        <StackPanel x:Name="ActionButtons" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+            <!-- The height of the list's New mail button beside them -->
+            <Button x:Name="SendButton" x:Uid="SendButton" Style="{StaticResource AccentButtonStyle}" MinWidth="96" Height="32">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE724;" FontSize="14" />
+                    <TextBlock x:Uid="SendText" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="AttachButton" x:Uid="AttachButton" Height="32">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE723;" FontSize="14" />
+                    <TextBlock x:Name="AttachLabel" x:Uid="AttachText" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="DiscardButton" x:Uid="DiscardButton" Height="32">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE74D;" FontSize="14" />
+                    <TextBlock x:Name="DiscardLabel" x:Uid="DiscardText" />
+                </StackPanel>
+            </Button>
+            <TextBlock x:Name="SaveState"
+                       Margin="8,0,0,0"
+                       VerticalAlignment="Center"
+                       Style="{StaticResource SecondaryCaption}" />
+        </StackPanel>
+        <!-- Closed, what is written stays in Drafts -->
+        <Button x:Name="CloseButton" x:Uid="ComposeCloseButton" Grid.Column="1" VerticalAlignment="Top"
+                Style="{StaticResource SubtleButton}">
+            <FontIcon Glyph="&#xE711;" FontSize="14" />
+        </Button>
+        </Grid>
+
+        <InfoBar x:Name="ErrorBar" Grid.Row="2" Severity="Error" IsClosable="True" Margin="4,0,4,10" />
+
+        <!-- Who from, who to, and what about; level with the list's card (AlignTo) -->
+        <Border x:Name="AddressCard" Grid.Row="3"
+                Margin="4,0,4,10"
+                Padding="16,10,12,10"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="{ThemeResource OverlayCornerRadius}">
+            <Grid ColumnSpacing="12" RowSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" MinWidth="56" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock x:Uid="FromLabel" VerticalAlignment="Center" Style="{StaticResource SecondaryText}" />
+                <ComboBox x:Name="FromBox" x:Uid="FromBox" Grid.Column="1" HorizontalAlignment="Stretch" />
+
+                <TextBlock x:Uid="ToLabel" Grid.Row="1" VerticalAlignment="Center" Style="{StaticResource SecondaryText}" />
+                <AutoSuggestBox x:Name="ToBox" x:Uid="ToBox" Grid.Row="1" Grid.Column="1" UpdateTextOnSelect="False" />
+                <Button x:Name="CcBccButton" x:Uid="CcBccButton" Grid.Row="1" Grid.Column="2" Style="{StaticResource SubtleButton}"
+                        Width="Auto" Padding="10,0,10,0" />
+
+                <TextBlock x:Name="CcLabel" x:Uid="CcLabel" Grid.Row="2" VerticalAlignment="Center"
+                           Style="{StaticResource SecondaryText}" Visibility="Collapsed" />
+                <AutoSuggestBox x:Name="CcBox" x:Uid="CcBox" Grid.Row="2" Grid.Column="1" UpdateTextOnSelect="False"
+                                Visibility="Collapsed" />
+
+                <TextBlock x:Name="BccLabel" x:Uid="BccLabel" Grid.Row="3" VerticalAlignment="Center"
+                           Style="{StaticResource SecondaryText}" Visibility="Collapsed" />
+                <AutoSuggestBox x:Name="BccBox" x:Uid="BccBox" Grid.Row="3" Grid.Column="1" UpdateTextOnSelect="False"
+                                Visibility="Collapsed" />
+
+                <TextBlock x:Uid="SubjectLabel" Grid.Row="4" VerticalAlignment="Center" Style="{StaticResource SecondaryText}" />
+                <TextBox x:Name="SubjectBox" x:Uid="SubjectBox" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" />
+            </Grid>
+        </Border>
+
+        <!-- The few kinds of formatting a letter needs; those on where the caret
+             or selection is show pressed -->
+        <!-- Sideways, when the pane is too narrow for all of it -->
+        <ScrollViewer Grid.Row="4" HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="Toolbar" Orientation="Horizontal" Spacing="2" Padding="2,0,4,4">
+            <ToggleButton x:Name="BoldButton" x:Uid="BoldButton" Style="{StaticResource SubtleToggleButton}">
+                <FontIcon Glyph="&#xE8DD;" FontSize="16" />
+            </ToggleButton>
+            <ToggleButton x:Name="ItalicButton" x:Uid="ItalicButton" Style="{StaticResource SubtleToggleButton}">
+                <FontIcon Glyph="&#xE8DB;" FontSize="16" />
+            </ToggleButton>
+            <ToggleButton x:Name="UnderlineButton" x:Uid="UnderlineButton" Style="{StaticResource SubtleToggleButton}">
+                <FontIcon Glyph="&#xE8DC;" FontSize="16" />
+            </ToggleButton>
+            <AppBarSeparator Padding="2,0,2,0" />
+            <ToggleButton x:Name="BulletsButton" x:Uid="BulletsButton" Style="{StaticResource SubtleToggleButton}">
+                <FontIcon Glyph="&#xE8FD;" FontSize="16" />
+            </ToggleButton>
+            <ToggleButton x:Name="NumbersButton" x:Uid="NumbersButton" Style="{StaticResource SubtleToggleButton}">
+                <TextBlock Text="1." FontWeight="SemiBold" />
+            </ToggleButton>
+            <ToggleButton x:Name="QuoteButton" x:Uid="QuoteButton" Style="{StaticResource SubtleToggleButton}">
+                <TextBlock Text="&#x201C;" FontSize="22" Margin="0,6,0,0" />
+            </ToggleButton>
+            <Button x:Name="LinkButton" x:Uid="LinkButton" Style="{StaticResource SubtleButton}">
+                <FontIcon Glyph="&#xE71B;" FontSize="16" />
+                <Button.Flyout>
+                    <Flyout x:Name="LinkFlyout">
+                        <StackPanel Spacing="8" Width="300">
+                            <TextBox x:Name="LinkAddress" x:Uid="LinkAddress" InputScope="Url" />
+                            <Button x:Name="LinkInsert" x:Uid="LinkInsert" Style="{StaticResource AccentButtonStyle}" />
+                        </StackPanel>
+                    </Flyout>
+                </Button.Flyout>
+            </Button>
+            <AppBarSeparator Padding="2,0,2,0" />
+            <Button x:Name="ClearButton" x:Uid="ClearButton" Style="{StaticResource SubtleButton}">
+                <FontIcon Glyph="&#xE894;" FontSize="14" />
+            </Button>
+            <AppBarSeparator x:Name="AiSeparator" Padding="2,0,2,0" />
+            <!-- The assistant: rewrite what is written, or write it -->
+            <Button x:Name="AiButton" x:Uid="ComposeAiButton" Style="{StaticResource SubtleButton}">
+                <FontIcon Glyph="&#xE82F;" FontSize="16" />
+                <Button.Flyout>
+                    <MenuFlyout x:Name="AiMenu" Placement="BottomEdgeAlignedLeft" />
+                </Button.Flyout>
+            </Button>
+            <TextBlock x:Name="AiStatus" Margin="8,0,0,0" VerticalAlignment="Center" Style="{StaticResource SecondaryCaption}" />
+        </StackPanel>
+        </ScrollViewer>
+
+        <!-- The text: white in light, the card colour in dark (PaintEditor) -->
+        <Border x:Name="EditorFrame"
+                Grid.Row="5"
+                Margin="4,0,4,10"
+                Background="White"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="{ThemeResource OverlayCornerRadius}">
+            <!-- Its corners rounded by a clip (Clip::Rounded): WebView2
+                 draws square, and the border's radius rounds only the border -->
+            <WebView2 x:Name="Editor" />
+        </Border>
+
+        <ScrollViewer Grid.Row="6"
+                      Margin="4,0,4,0"
+                      HorizontalScrollMode="Auto"
+                      HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="Attachments" Orientation="Horizontal" Spacing="8" />
+        </ScrollViewer>
+    </Grid>
+</UserControl>

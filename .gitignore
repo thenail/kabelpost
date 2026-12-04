@@ -1,0 +1,27 @@
+# Build output
+build/
+x64/
+ARM64/
+**/Generated Files/
+
+# NuGet packages (restored by build.ps1)
+packages/
+tools/nuget.exe
+tools/InnoSetup/
+
+# Downloaded AI models (never committed)
+models/
+*.gguf
+
+# Visual Studio
+.vs/
+*.user
+tools/cmake-*/
+site/static/download/
+
+# Local secrets and registrations (build.ps1 reads them)
+env.local
+src/Kabelpost/Native/SignInClients.local.h
+
+# The icon tool's packages (tools/icon: npm install)
+tools/icon/node_modules/

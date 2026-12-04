@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Based on Visual Studio's "WinUI Blank App (C++/WinRT)" template, changed to
+  run UNPACKAGED (a plain .exe, no MSIX), as Astro Dimmer does: the same build
+  goes into the zip, the installer and - packed by build.ps1 - the Store.
+-->
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PackagesDir>$(MSBuildThisFileDirectory)..\..\packages\</PackagesDir>
+  </PropertyGroup>
+  <Import Project="$(PackagesDir)Microsoft.Windows.CppWinRT.3.0.260818.1\build\native\Microsoft.Windows.CppWinRT.props" Condition="Exists('$(PackagesDir)Microsoft.Windows.CppWinRT.3.0.260818.1\build\native\Microsoft.Windows.CppWinRT.props')" />
+  <Import Project="$(PackagesDir)Microsoft.Windows.SDK.BuildTools.10.0.28000.2705\build\Microsoft.Windows.SDK.BuildTools.props" Condition="Exists('$(PackagesDir)Microsoft.Windows.SDK.BuildTools.10.0.28000.2705\build\Microsoft.Windows.SDK.BuildTools.props')" />
+  <Import Project="$(PackagesDir)Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.props" Condition="Exists('$(PackagesDir)Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.props')" />
+  <Import Project="$(PackagesDir)Microsoft.WindowsAppSDK.Base.2.0.4\build\native\Microsoft.WindowsAppSDK.Base.props" Condition="Exists('$(PackagesDir)Microsoft.WindowsAppSDK.Base.2.0.4\build\native\Microsoft.WindowsAppSDK.Base.props')" />
+  <Import Project="$(PackagesDir)Microsoft.WindowsAppSDK.Foundation.2.3.12\build\native\Microsoft.WindowsAppSDK.Foundation.props" Condition="Exists('$(PackagesDir)Microsoft.WindowsAppSDK.Foundation.2.3.12\build\native\Microsoft.WindowsAppSDK.Foundation.props')" />
+  <Import Project="$(PackagesDir)Microsoft.WindowsAppSDK.InteractiveExperiences.2.1.9\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.props" Condition="Exists('$(PackagesDir)Microsoft.WindowsAppSDK.InteractiveExperiences.2.1.9\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.props')" />
+  <Import Project="$(PackagesDir)Microsoft.WindowsAppSDK.WinUI.2.3.9\build\native\Microsoft.WindowsAppSDK.WinUI.props" Condition="Exists('$(PackagesDir)Microsoft.WindowsAppSDK.WinUI.2.3.9\build\native\Microsoft.WindowsAppSDK.WinUI.props')" />
+  <PropertyGroup Label="Globals">
+    <CppWinRTOptimized>true</CppWinRTOptimized>
+    <CppWinRTRootNamespaceAutoMerge>true</CppWinRTRootNamespaceAutoMerge>
+    <MinimalCoreWin>true</MinimalCoreWin>
+    <ProjectGuid>{3E5A1C0F-6B2D-4A49-8C7D-0F1E2D3C4B5A}</ProjectGuid>
+    <ProjectName>Kabelpost</ProjectName>
+    <RootNamespace>Kabelpost</RootNamespace>
+    <TargetName>$(RootNamespace)</TargetName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <MinimumVisualStudioVersion>16.0</MinimumVisualStudioVersion>
+    <AppContainerApplication>false</AppContainerApplication>
+    <AppxPackage>false</AppxPackage>
+    <ApplicationType>Windows Store</ApplicationType>
+    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <!-- Windows 10 1809, the same floor as Astro Dimmer. -->
+    <WindowsTargetPlatformMinVersion>10.0.17763.0</WindowsTargetPlatformMinVersion>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <!-- A plain .exe rather than an MSIX package. -->
+    <WindowsPackageType>None</WindowsPackageType>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' &gt;= '18.0'">v145</PlatformToolset>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' &lt; '18.0'">v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <DesktopCompatible>true</DesktopCompatible>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <!-- Beside the other projects' output, in a folder of its own: a WinUI
+         app ships a folder of runtime files, not one exe. -->
+    <OutDir>$(MSBuildThisFileDirectory)..\..\build\$(Platform)\$(Configuration)\Kabelpost\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)..\..\build\obj\Kabelpost\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LlamaSource>$(ProjectDir)..\..\third_party\llama.cpp\</LlamaSource>
+    <LlamaBuild>$(ProjectDir)..\..\build\llama\$(Platform)\$(Configuration)\</LlamaBuild>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)pch.pch</PrecompiledHeaderOutputFile>
+      <WarningLevel>Level4</WarningLevel>
+      <LanguageStandard Condition="'$(VisualStudioVersion)' &gt;= '18.0'">stdcpp20</LanguageStandard>
+      <LanguageStandard Condition="'$(VisualStudioVersion)' &lt; '18.0'">stdcpp17</LanguageStandard>
+      <AdditionalOptions>%(AdditionalOptions) /bigobj /utf-8</AdditionalOptions>
+      <!-- Main.cpp decides between the tray host and the XAML UI, and
+           starts XAML itself for the UI. -->
+      <PreprocessorDefinitions>DISABLE_XAML_GENERATED_MAIN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)..\Kabelpost.Core;$(LlamaSource)include;$(LlamaSource)ggml\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <!-- llama.cpp, built by build.ps1 into build\llama (DESIGN.md section 11) -->
+      <AdditionalLibraryDirectories>$(LlamaBuild)src\Release;$(LlamaBuild)ggml\src\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>llama.lib;ggml.lib;ggml-cpu.lib;ggml-base.lib;d2d1.lib;dwrite.lib;oleaut32.lib;ole32.lib;dwmapi.lib;shell32.lib;shcore.lib;gdi32.lib;user32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Manifest Include="app.manifest" />
+  </ItemGroup>
+  <!--
+    Translations, one folder per language, generated from Strings\strings.csv
+    by tools\strings.ps1. Windows picks from the user's display-language
+    list; en-US is the fallback (DefaultLanguage above). The other 17 of
+    Astro Dimmer's 19 languages come in M9.
+  -->
+  <ItemGroup>
+    <PRIResource Include="Strings\en-US\Resources.resw" />
+    <PRIResource Include="Strings\sv\Resources.resw" />
+    <PRIResource Include="Strings\de\Resources.resw" />
+    <PRIResource Include="Strings\fr\Resources.resw" />
+    <PRIResource Include="Strings\es\Resources.resw" />
+    <PRIResource Include="Strings\it\Resources.resw" />
+    <PRIResource Include="Strings\nl\Resources.resw" />
+    <PRIResource Include="Strings\da\Resources.resw" />
+    <PRIResource Include="Strings\nb\Resources.resw" />
+    <PRIResource Include="Strings\fi\Resources.resw" />
+    <PRIResource Include="Strings\pl\Resources.resw" />
+    <PRIResource Include="Strings\pt-BR\Resources.resw" />
+    <PRIResource Include="Strings\pt-PT\Resources.resw" />
+    <PRIResource Include="Strings\tr\Resources.resw" />
+    <PRIResource Include="Strings\ja\Resources.resw" />
+    <PRIResource Include="Strings\ko\Resources.resw" />
+    <PRIResource Include="Strings\ru\Resources.resw" />
+    <PRIResource Include="Strings\zh-Hans\Resources.resw" />
+    <PRIResource Include="Strings\zh-Hant\Resources.resw" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Kabelpost.rc" />
+    <ClInclude Include="AppIcon.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="CommandLine.h" />
+    <ClInclude Include="Event.h" />
+    <ClInclude Include="Host.h" />
+    <ClInclude Include="Link.h" />
+    <ClInclude Include="Strings.h" />
+    <ClInclude Include="Logos.h" />
+    <ClInclude Include="MessageRow.h" />
+    <ClInclude Include="Suggestions.h" />
+    <ClInclude Include="Services.h" />
+    <ClInclude Include="Trace.h" />
+    <ClInclude Include="TrayIcon.h" />
+    <ClInclude Include="Panel\PanelView.h" />
+    <ClInclude Include="Panel\PanelWindow.h" />
+    <ClInclude Include="Panel\PanelAccess.h" />
+    <ClInclude Include="Native\Shell.h" />
+    <ClInclude Include="Native\TlsSocket.h" />
+    <ClInclude Include="Native\MicrosoftSignIn.h" />
+    <ClInclude Include="Probes.h" />
+    <ClInclude Include="AddAccount.h" />
+    <ClInclude Include="Mail\ImapConnection.h" />
+    <ClInclude Include="Mail\SyncService.h" />
+    <ClInclude Include="Mail\CalendarService.h" />
+    <ClInclude Include="CalendarPane.h" />
+    <ClInclude Include="Native\Credentials.h" />
+    <ClInclude Include="Native\Toasts.h" />
+    <ClInclude Include="Mcp\McpProcess.h" />
+    <ClInclude Include="Native\Crash.h" />
+    <ClInclude Include="Native\Net.h" />
+    <ClInclude Include="Mail\AccountSetup.h" />
+    <ClInclude Include="Mail\OutboxService.h" />
+    <ClInclude Include="Controls\SettingsCard.h">
+      <DependentUpon>Controls\SettingsCard.idl</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="Controls\RoundedClip.h" />
+    <ClInclude Include="Controls\WebEnvironment.h" />
+    <ClInclude Include="Controls\SenderPicture.h" />
+    <ClInclude Include="App.xaml.h">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="MainWindow.xaml.h">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="AddAccountPage.xaml.h">
+      <DependentUpon>AddAccountPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="ComposePanel.xaml.h">
+      <DependentUpon>ComposePanel.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="Ai\Worker.h" />
+    <ClInclude Include="Ai\ModelFiles.h" />
+    <ClInclude Include="Ai\Engine.h" />
+    <ClInclude Include="Ai\Features.h" />
+    <ClInclude Include="Native\BrowserSignIn.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" />
+    <Page Include="MainWindow.xaml" />
+    <Page Include="AddAccountPage.xaml" />
+    <Page Include="ComposePanel.xaml" />
+    <Page Include="Themes\Generic.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="Host.cpp" />
+    <ClCompile Include="Link.cpp" />
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="Strings.cpp" />
+    <ClCompile Include="Logos.cpp" />
+    <ClCompile Include="MessageRow.cpp" />
+    <ClCompile Include="Services.cpp" />
+    <ClCompile Include="TrayIcon.cpp" />
+    <ClCompile Include="Panel\PanelView.cpp" />
+    <ClCompile Include="Panel\PanelWindow.cpp" />
+    <ClCompile Include="Panel\PanelAccess.cpp" />
+    <ClCompile Include="Panel\PanelProbe.cpp" />
+    <ClCompile Include="Native\Shell.cpp" />
+    <ClCompile Include="Native\TlsSocket.cpp" />
+    <ClCompile Include="Native\MicrosoftSignIn.cpp" />
+    <ClCompile Include="Probes.cpp" />
+    <ClCompile Include="AddAccount.cpp" />
+    <ClCompile Include="Mail\ImapConnection.cpp" />
+    <ClCompile Include="Mail\SyncService.cpp" />
+    <ClCompile Include="Mail\CalendarService.cpp" />
+    <ClCompile Include="CalendarPane.cpp" />
+    <ClCompile Include="Native\Credentials.cpp" />
+    <ClCompile Include="Native\Toasts.cpp" />
+    <ClCompile Include="Mcp\McpProcess.cpp" />
+    <ClCompile Include="Native\Crash.cpp" />
+    <ClCompile Include="Native\Net.cpp" />
+    <ClCompile Include="Mail\AccountSetup.cpp" />
+    <ClCompile Include="Mail\OutboxService.cpp" />
+    <ClCompile Include="Controls\SettingsCard.cpp">
+      <DependentUpon>Controls\SettingsCard.idl</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="App.xaml.cpp">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="MainWindow.xaml.cpp">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="AddAccountPage.xaml.cpp">
+      <DependentUpon>AddAccountPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="ComposePanel.xaml.cpp">
+      <DependentUpon>ComposePanel.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
+    <ClCompile Include="Ai\Worker.cpp" />
+    <ClCompile Include="Ai\ModelFiles.cpp" />
+    <ClCompile Include="Ai\Engine.cpp" />
+    <ClCompile Include="Ai\Features.cpp" />
+    <ClCompile Include="Native\BrowserSignIn.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Midl Include="Controls\SettingsCard.idl" />
+    <Midl Include="MainWindow.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="AddAccountPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>AddAccountPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="ComposePanel.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>ComposePanel.xaml</DependentUpon>
+    </Midl>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <!--
+      Licence notices, shipped with the binaries as the licences require:
+      ours for the Fluent UI gear, and each bundled package's own,
+      copied from the package itself so they cannot drift from its version.
+    -->
+    <!-- The provider table (Core's Providers.h), read at start. -->
+    <CopyFileToFolders Include="..\Kabelpost.Core\Providers\providers.json">
+      <DestinationFolders>$(OutDir)</DestinationFolders>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="THIRD-PARTY-NOTICES.txt">
+      <DestinationFolders>$(OutDir)</DestinationFolders>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="$(PackagesDir)Microsoft.WindowsAppSDK.WinUI.2.3.9\license.txt;$(PackagesDir)Microsoft.WindowsAppSDK.WinUI.2.3.9\NOTICE.txt">
+      <DestinationFolders>$(OutDir)licenses\WindowsAppSDK</DestinationFolders>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="$(PackagesDir)Microsoft.Web.WebView2.1.0.3719.77\LICENSE.txt;$(PackagesDir)Microsoft.Web.WebView2.1.0.3719.77\NOTICE.txt">
+      <DestinationFolders>$(OutDir)licenses\WebView2</DestinationFolders>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="$(LlamaSource)LICENSE">
+      <DestinationFolders>$(OutDir)licenses\llama.cpp</DestinationFolders>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="$(PackagesDir)Microsoft.Windows.CppWinRT.3.0.260818.1\LICENSE">
+      <DestinationFolders>$(OutDir)licenses\CppWinRT</DestinationFolders>
+    </CopyFileToFolders>
+    <CopyFileToFolders Include="$(PackagesDir)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\LICENSE;$(PackagesDir)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\ThirdPartyNotices.txt">
+      <DestinationFolders>$(OutDir)licenses\WIL</DestinationFolders>
+    </CopyFileToFolders>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Kabelpost.Core\Kabelpost.Core.vcxproj">
+      <Project>{4F6B2D1A-7C3E-4B5A-9D8E-1A2B3C4D5E60}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(PackagesDir)Microsoft.Web.WebView2.1.0.3719.77\build\native\Microsoft.Web.WebView2.targets" Condition="Exists('$(PackagesDir)Microsoft.Web.WebView2.1.0.3719.77\build\native\Microsoft.Web.WebView2.targets')" />
+    <Import Project="$(PackagesDir)Microsoft.Windows.CppWinRT.3.0.260818.1\build\native\Microsoft.Windows.CppWinRT.targets" Condition="Exists('$(PackagesDir)Microsoft.Windows.CppWinRT.3.0.260818.1\build\native\Microsoft.Windows.CppWinRT.targets')" />
+    <Import Project="$(PackagesDir)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets" Condition="Exists('$(PackagesDir)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets')" />
+    <Import Project="$(PackagesDir)Microsoft.Windows.SDK.BuildTools.10.0.28000.2705\build\Microsoft.Windows.SDK.BuildTools.targets" Condition="Exists('$(PackagesDir)Microsoft.Windows.SDK.BuildTools.10.0.28000.2705\build\Microsoft.Windows.SDK.BuildTools.targets')" />
+    <Import Project="$(PackagesDir)Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.targets" Condition="Exists('$(PackagesDir)Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.targets')" />
+    <Import Project="$(PackagesDir)Microsoft.WindowsAppSDK.Base.2.0.4\build\native\Microsoft.WindowsAppSDK.Base.targets" Condition="Exists('$(PackagesDir)Microsoft.WindowsAppSDK.Base.2.0.4\build\native\Microsoft.WindowsAppSDK.Base.targets')" />
+    <Import Project="$(PackagesDir)Microsoft.WindowsAppSDK.Foundation.2.3.12\build\native\Microsoft.WindowsAppSDK.Foundation.targets" Condition="Exists('$(PackagesDir)Microsoft.WindowsAppSDK.Foundation.2.3.12\build\native\Microsoft.WindowsAppSDK.Foundation.targets')" />
+    <Import Project="$(PackagesDir)Microsoft.WindowsAppSDK.InteractiveExperiences.2.1.9\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.targets" Condition="Exists('$(PackagesDir)Microsoft.WindowsAppSDK.InteractiveExperiences.2.1.9\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.targets')" />
+    <Import Project="$(PackagesDir)Microsoft.WindowsAppSDK.WinUI.2.3.9\build\native\Microsoft.WindowsAppSDK.WinUI.targets" Condition="Exists('$(PackagesDir)Microsoft.WindowsAppSDK.WinUI.2.3.9\build\native\Microsoft.WindowsAppSDK.WinUI.targets')" />
+  </ImportGroup>
+</Project>
