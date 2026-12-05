@@ -33,6 +33,18 @@ jobs:
         with:
           submodules: true
 
+      # MSVC 14.52 (the runner's default) fails with D8040 on
+      # XamlTypeInfo.Impl.g.cpp, which 14.50 compiles: take 14.50 if the
+      # runner has it. MSBuild reads VCToolsVersion from the environment.
+      - name: Pin MSVC 14.50
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $versions = Get-ChildItem "$vs\VC\Tools\MSVC" -Directory | Select-Object -ExpandProperty Name
+          "MSVC on the runner: $($versions -join ', ')"
+          $pin = $versions | Where-Object { $_ -like '14.50.*' } | Sort-Object { [version]$_ } | Select-Object -Last 1
+          if ($pin) { "VCToolsVersion=$pin" >> $env:GITHUB_ENV; "Pinned $pin" } else { 'No 14.50 on the runner: the default compiler it is' }
+
       - name: Sign-in registrations
         shell: pwsh
         env:

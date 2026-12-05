@@ -94,7 +94,10 @@ if (-not $SkipBuild) {
             -requires Microsoft.Component.MSBuild -property installationVersion | Select-Object -First 1).Split('.')[0]
         $generator = @{ '17' = 'Visual Studio 17 2022'; '18' = 'Visual Studio 18 2026' }[$vsMajor]
         if (-not $generator) { throw "llama.cpp: no CMake generator for Visual Studio $vsMajor" }
-        & $cmake -S $llamaSource -B $llamaBuild -G $generator -A $Platform @llamaOptions | Out-Null
+        # A pinned MSVC (VCToolsVersion, as CI sets it) applies to llama.cpp
+        # too, so the libraries and the exe come from one compiler.
+        [string[]] $toolset = if ($env:VCToolsVersion) { '-T', "version=$env:VCToolsVersion" } else { @() }
+        & $cmake -S $llamaSource -B $llamaBuild -G $generator -A $Platform @toolset @llamaOptions | Out-Null
         if ($LASTEXITCODE -ne 0) { throw 'llama.cpp: CMake configure failed' }
         & $cmake --build $llamaBuild --config Release --target llama ggml ggml-base ggml-cpu -j 8 '--' '-v:quiet' '-nologo' | Out-Null
         if ($LASTEXITCODE -ne 0) { throw 'llama.cpp: build failed' }
@@ -135,12 +138,8 @@ if (-not $SkipBuild) {
     $msbuild = & $vswhere -latest -prerelease -requires Microsoft.Component.MSBuild `
         -find 'MSBuild\**\Bin\amd64\MSBuild.exe' | Select-Object -First 1
 
-    # A CI runner has 16 GB, too little for the projects' compilers all at
-    # once (cl dies with D8040 on XamlTypeInfo.Impl.g.cpp): there the
-    # projects go one after another, and each compiles two files at a time.
-    [string[]] $parallel = if ($env:GITHUB_ACTIONS) { '-m:1', '-p:CL_MPCount=2', '-p:PreferredToolArchitecture=x64', '-v:normal' } else { '-m' }
     & $msbuild (Join-Path $root 'Kabelpost.slnx') `
-        -p:Configuration=$Configuration -p:Platform=$Platform -nologo -v:minimal @parallel
+        -p:Configuration=$Configuration -p:Platform=$Platform -nologo -v:minimal -m
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
     # The tests exercise the Core library, which is the same on every platform;
