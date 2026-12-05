@@ -51,6 +51,12 @@ jobs:
         shell: pwsh
         run: .\build.ps1 -Configuration Release -Platform x64
 
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: generated-files
+          path: src/Kabelpost/Generated Files/
+
       - name: Build ARM64
         shell: pwsh
         run: .\build.ps1 -Configuration Release -Platform ARM64

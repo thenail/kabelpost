@@ -138,7 +138,7 @@ if (-not $SkipBuild) {
     # A CI runner has 16 GB, too little for the projects' compilers all at
     # once (cl dies with D8040 on XamlTypeInfo.Impl.g.cpp): there the
     # projects go one after another, and each compiles two files at a time.
-    [string[]] $parallel = if ($env:GITHUB_ACTIONS) { '-m:1', '-p:CL_MPCount=2' } else { '-m' }
+    [string[]] $parallel = if ($env:GITHUB_ACTIONS) { '-m:1', '-p:CL_MPCount=2', '-p:PreferredToolArchitecture=x64', '-v:normal' } else { '-m' }
     & $msbuild (Join-Path $root 'Kabelpost.slnx') `
         -p:Configuration=$Configuration -p:Platform=$Platform -nologo -v:minimal @parallel
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
