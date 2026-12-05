@@ -79,6 +79,18 @@ visible.
 
 Use a test account or the `--demo` data where possible, so no private mail is in the video.
 
+**Recording it in Windows Sandbox** keeps your own mail, accounts and desktop out of
+the picture, and everything is erased when the sandbox closes:
+
+1. `.\build.ps1 -Configuration Release`, then `.\tools\demo-video\Start-DemoSandbox.ps1`.
+   The sandbox opens with Kabelpost in English, whatever the language of Windows is.
+2. Sign in with a Google account made for the video. If the OAuth app is still in
+   *Testing*, add that account under *Audience → Test users* first.
+3. Maximize the sandbox window. Record it with Snipping Tool on your own PC
+   (Win+Shift+R, drag over the sandbox window, Start). Say nothing, or narrate in English.
+4. Save the MP4 and upload it to YouTube as **Unlisted**. Paste its link into the
+   verification form.
+
 ## 4. The security assessment (CASA)
 
 The restricted scope normally needs a yearly CASA assessment, but Google's rule applies it
