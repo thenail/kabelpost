@@ -25,3 +25,4 @@ src/Kabelpost/Native/SignInClients.local.h
 
 # The icon tool's packages (tools/icon: npm install)
 tools/icon/node_modules/
+__pycache__/
