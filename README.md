@@ -14,6 +14,7 @@ or with `winget install 9N7J0WP9VJRK`.
 
 Problems and ideas: [open an issue](https://github.com/thenail/kabelpost/issues).
 MIT licensed, see [LICENSE](LICENSE).
+[Code signing policy](https://thenail.github.io/kabelpost/#code-signing).
 
 ## Building
 
