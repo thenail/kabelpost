@@ -1,0 +1,95 @@
+# Builds both platforms, runs the tests, and makes the installers, the zips
+# and the Microsoft Store packages, as the run's three artifacts. A tag v*
+# also publishes them, less the Store packages, as a GitHub release.
+#
+# build.ps1 picks the newest Visual Studio on the runner. The projects, and
+# llama.cpp, build with Visual Studio 2022 as well as 2026; the runner image
+# needs one of them with the C++ desktop workload and the Windows App SDK C++
+# component.
+#
+# Google and Yahoo sign-in come from the repository secrets GOOGLE_CLIENT_ID,
+# GOOGLE_CLIENT_SECRET, YAHOO_CLIENT_ID and YAHOO_CLIENT_SECRET, written to
+# env.local as on a developer's PC. Without them (pull requests from forks)
+# the build still works, and those services keep app passwords.
+
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Sign-in registrations
+        shell: pwsh
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
+          YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
+        run: |
+          if ($env:GOOGLE_CLIENT_ID -or $env:YAHOO_CLIENT_ID) {
+            @('GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'YAHOO_CLIENT_ID', 'YAHOO_CLIENT_SECRET') |
+              ForEach-Object { "$_=$([Environment]::GetEnvironmentVariable($_))" } | Set-Content env.local
+            'env.local written'
+          } else { 'No sign-in secrets: Google and Yahoo keep app passwords in this build' }
+
+      - name: Build and test x64
+        shell: pwsh
+        run: .\build.ps1 -Configuration Release -Platform x64
+
+      - name: Build ARM64
+        shell: pwsh
+        run: .\build.ps1 -Configuration Release -Platform ARM64
+
+      - name: Make the installers, zips and Store packages
+        shell: pwsh
+        run: |
+          .\build.ps1 -Platform x64 -Installer -Zip -Store -SkipBuild
+          .\build.ps1 -Platform ARM64 -Installer -Zip -Store -SkipBuild
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installers
+          path: build/installer/*.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zips
+          path: build/zip/*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store
+          path: build/store/*.msix
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: installers
+          path: release
+      - uses: actions/download-artifact@v4
+        with:
+          name: zips
+          path: release
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" --title "Kabelpost ${GITHUB_REF_NAME#v}" --generate-notes

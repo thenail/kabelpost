@@ -28,6 +28,10 @@ the *Windows App SDK C++* component, as Astro Dimmer does.
 
 Output: `build\<Platform>\<Configuration>\Kabelpost\Kabelpost.exe`.
 
+GitHub Actions ([.github/workflows/build.yml](.github/workflows/build.yml)) builds both
+platforms, runs the tests and makes the installers, zips and Store packages on
+every push; a `v*` tag also publishes the installers and zips as a release.
+
 Strings are kept in one table, `src\Kabelpost\Strings\strings.csv`;
 `tools\strings.ps1` (run by the build) generates the `.resw` files from it.
 

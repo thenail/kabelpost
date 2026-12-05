@@ -88,7 +88,13 @@ if (-not $SkipBuild) {
         # the exe links them.
         New-Item -ItemType Directory -Force (Join-Path $root 'build\llama') | Out-Null
         Set-Content (Join-Path $root 'build\llama\Directory.Build.props') '<Project />'
-        & $cmake -S $llamaSource -B $llamaBuild -G 'Visual Studio 18 2026' -A $Platform @llamaOptions | Out-Null
+        # The same Visual Studio the rest of the build takes: 2026 here, and
+        # 2022 too (CI runners), as the projects build with either.
+        $vsMajor = (& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -prerelease `
+            -requires Microsoft.Component.MSBuild -property installationVersion | Select-Object -First 1).Split('.')[0]
+        $generator = @{ '17' = 'Visual Studio 17 2022'; '18' = 'Visual Studio 18 2026' }[$vsMajor]
+        if (-not $generator) { throw "llama.cpp: no CMake generator for Visual Studio $vsMajor" }
+        & $cmake -S $llamaSource -B $llamaBuild -G $generator -A $Platform @llamaOptions | Out-Null
         if ($LASTEXITCODE -ne 0) { throw 'llama.cpp: CMake configure failed' }
         & $cmake --build $llamaBuild --config Release --target llama ggml ggml-base ggml-cpu -j 8 '--' '-v:quiet' '-nologo' | Out-Null
         if ($LASTEXITCODE -ne 0) { throw 'llama.cpp: build failed' }
