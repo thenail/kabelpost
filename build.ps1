@@ -135,8 +135,11 @@ if (-not $SkipBuild) {
     $msbuild = & $vswhere -latest -prerelease -requires Microsoft.Component.MSBuild `
         -find 'MSBuild\**\Bin\amd64\MSBuild.exe' | Select-Object -First 1
 
+    # A CI runner has 16 GB, too little for the projects' compilers all at
+    # once (cl dies with D8040): there they go one after another.
+    $parallel = if ($env:GITHUB_ACTIONS) { '-m:1' } else { '-m' }
     & $msbuild (Join-Path $root 'Kabelpost.slnx') `
-        -p:Configuration=$Configuration -p:Platform=$Platform -nologo -v:minimal -m
+        -p:Configuration=$Configuration -p:Platform=$Platform -nologo -v:minimal $parallel
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
     # The tests exercise the Core library, which is the same on every platform;
