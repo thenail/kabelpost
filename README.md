@@ -9,6 +9,9 @@ the wire.
 - [thenail.github.io/kabelpost](https://thenail.github.io/kabelpost/): the
   website, with the privacy statement and support (`docs/index.html`)
 
+Install it from the [Microsoft Store](https://apps.microsoft.com/detail/9N7J0WP9VJRK),
+or with `winget install 9N7J0WP9VJRK`.
+
 Problems and ideas: [open an issue](https://github.com/thenail/kabelpost/issues).
 MIT licensed, see [LICENSE](LICENSE).
 

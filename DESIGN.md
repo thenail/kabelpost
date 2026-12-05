@@ -50,7 +50,8 @@ decided and how it will be built.
 - Local AI with two model sizes, chosen by available RAM. It helps with search,
   writing, replying and account setup, and it unloads when Kabelpost is not in use.
 - A local MCP server.
-- Ships in the Microsoft Store (MSIX), and as a per-user installer and winget package.
+- Ships in the Microsoft Store (MSIX), which winget installs too (`winget install 9N7J0WP9VJRK`),
+  and as a per-user installer.
 - 19 languages, following the Windows language, as in Astro Dimmer.
 
 **Not in v1**
@@ -170,7 +171,7 @@ tests/
   Kabelpost.Tests/           same test style as AstroDimmer.Tests
   corpus/                    real-world .eml samples (anonymised) for MIME tests
   fake-imap/                 scripted IMAP/SMTP server used by protocol tests
-packaging/store, packaging/winget, installer/Kabelpost.iss
+packaging/store, installer/Kabelpost.iss
 docs/                        website + privacy page (GitHub Pages)
 ```
 
@@ -867,7 +868,8 @@ Same channels as Astro Dimmer:
   - `internetClient`.
 - **Per-user installer** (Inno Setup, no admin), x64 and ARM64, plus zips. On
   Windows 10 the installer bootstraps the WebView2 runtime if it's missing.
-- **winget** manifest.
+- **winget**: through the Store (`winget install 9N7J0WP9VJRK`, winget's msstore
+  source), so there is no manifest of our own in winget-pkgs.
 - Code signing via SignPath, as Astro Dimmer is set up for.
 - The source lives at
   [github.com/thenail/kabelpost](https://github.com/thenail/kabelpost), whose
