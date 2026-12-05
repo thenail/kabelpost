@@ -94,11 +94,7 @@ if (-not $SkipBuild) {
             -requires Microsoft.Component.MSBuild -property installationVersion | Select-Object -First 1).Split('.')[0]
         $generator = @{ '17' = 'Visual Studio 17 2022'; '18' = 'Visual Studio 18 2026' }[$vsMajor]
         if (-not $generator) { throw "llama.cpp: no CMake generator for Visual Studio $vsMajor" }
-        # A pinned MSVC (VCToolsVersion, as CI sets it) applies to llama.cpp
-        # too, so the libraries and the exe come from one compiler.
-        [string[]] $toolset = if ($env:VCToolsVersion -like '14.4*') { '-T', "v143,version=$env:VCToolsVersion" }
-            elseif ($env:VCToolsVersion) { '-T', "version=$env:VCToolsVersion" } else { @() }
-        & $cmake -S $llamaSource -B $llamaBuild -G $generator -A $Platform @toolset @llamaOptions | Out-Null
+        & $cmake -S $llamaSource -B $llamaBuild -G $generator -A $Platform @llamaOptions | Out-Null
         if ($LASTEXITCODE -ne 0) { throw 'llama.cpp: CMake configure failed' }
         & $cmake --build $llamaBuild --config Release --target llama ggml ggml-base ggml-cpu -j 8 '--' '-v:quiet' '-nologo' | Out-Null
         if ($LASTEXITCODE -ne 0) { throw 'llama.cpp: build failed' }
@@ -139,11 +135,8 @@ if (-not $SkipBuild) {
     $msbuild = & $vswhere -latest -prerelease -requires Microsoft.Component.MSBuild `
         -find 'MSBuild\**\Bin\amd64\MSBuild.exe' | Select-Object -First 1
 
-    # MSVC 14.4x is the v143 toolset; the projects pick v145 on Visual
-    # Studio 2026, so a pinned 14.4x (CI) names its toolset too.
-    [string[]] $toolset = if ($env:VCToolsVersion -like '14.4*') { '-p:PlatformToolset=v143' } else { @() }
     & $msbuild (Join-Path $root 'Kabelpost.slnx') `
-        -p:Configuration=$Configuration -p:Platform=$Platform -nologo -v:minimal -m @toolset
+        -p:Configuration=$Configuration -p:Platform=$Platform -nologo -v:minimal -m
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
     # The tests exercise the Core library, which is the same on every platform;
