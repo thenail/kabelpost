@@ -1,6 +1,7 @@
 # Builds both platforms, runs the tests, and makes the installers, the zips
 # and the Microsoft Store packages, as the run's three artifacts. A tag v*
-# also publishes them, less the Store packages, as a GitHub release.
+# also signs them through SignPath, once that is set up, and publishes them,
+# less the Store packages, as a GitHub release.
 #
 # build.ps1 picks the newest Visual Studio on the runner. The projects, and
 # llama.cpp, build with Visual Studio 2022 as well as 2026; the runner image
@@ -59,11 +60,72 @@ jobs:
         shell: pwsh
         run: .\build.ps1 -Configuration Release -Platform ARM64
 
+      # Signing (packaging/signpath): only for a v* tag, and only once the
+      # repository has the secret SIGNPATH_API_TOKEN and the variable
+      # SIGNPATH_ORGANIZATION_ID. Each request waits for a manual approval
+      # in SignPath. First the app's own binaries; the installers, zips and
+      # Store packages are then made from them; then the setup exes.
+      - name: Signed or not
+        id: signing
+        shell: pwsh
+        env:
+          SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
+        run: |
+          $sign = ($env:GITHUB_REF -like 'refs/tags/v*') -and [bool]$env:SIGNPATH_API_TOKEN
+          "enabled=$($sign.ToString().ToLower())" >> $env:GITHUB_OUTPUT
+          $version = (Get-Item 'build\x64\Release\Kabelpost\Kabelpost.exe').VersionInfo.FileVersion
+          "version=$version" >> $env:GITHUB_OUTPUT
+          if ($sign) { "Signing $version through SignPath" } else { 'Not signed: only v* tags are, once SIGNPATH_API_TOKEN is set' }
+
+      - uses: actions/upload-artifact@v7
+        id: unsigned-app
+        if: steps.signing.outputs.enabled == 'true'
+        with:
+          name: unsigned-app
+          path: |
+            build/x64/Release/Kabelpost/Kabelpost.exe
+            build/ARM64/Release/Kabelpost/Kabelpost.exe
+
+      - name: Sign the app
+        if: steps.signing.outputs.enabled == 'true'
+        uses: signpath/github-action-submit-signing-request@v2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'kabelpost' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
+          artifact-configuration-slug: app
+          github-artifact-id: ${{ steps.unsigned-app.outputs.artifact-id }}
+          parameters: |
+            version: "${{ steps.signing.outputs.version }}"
+          wait-for-completion-timeout-in-seconds: 14400
+          output-artifact-directory: build
+
       - name: Make the installers, zips and Store packages
         shell: pwsh
         run: |
           .\build.ps1 -Platform x64 -Installer -Zip -Store -SkipBuild
           .\build.ps1 -Platform ARM64 -Installer -Zip -Store -SkipBuild
+
+      - uses: actions/upload-artifact@v7
+        id: unsigned-installers
+        if: steps.signing.outputs.enabled == 'true'
+        with:
+          name: unsigned-installers
+          path: build/installer/*.exe
+
+      - name: Sign the installers
+        if: steps.signing.outputs.enabled == 'true'
+        uses: signpath/github-action-submit-signing-request@v2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'kabelpost' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
+          artifact-configuration-slug: installers
+          github-artifact-id: ${{ steps.unsigned-installers.outputs.artifact-id }}
+          wait-for-completion-timeout-in-seconds: 14400
+          output-artifact-directory: build/installer
 
       - uses: actions/upload-artifact@v7
         with:

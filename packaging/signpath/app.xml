@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  "app": the app's own binaries, for both platforms, as the workflow uploads
+  them (build/<Platform>/Release/...). Signed before the installers, zips and
+  Store packages are made from them. The workflow passes the version.
+-->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <zip-file>
+    <pe-file-set product-name="Kabelpost" product-version="${version}">
+      <include path="x64/Release/Kabelpost/Kabelpost.exe" />
+      <include path="ARM64/Release/Kabelpost/Kabelpost.exe" />
+      <for-each>
+        <authenticode-sign />
+      </for-each>
+    </pe-file-set>
+  </zip-file>
+</artifact-configuration>
