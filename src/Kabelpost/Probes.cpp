@@ -11,6 +11,7 @@
 #include "Native/Toasts.h"
 #include "Mail/AccountSetup.h"
 #include "Mail/ImapConnection.h"
+#include "Mail/CalendarService.h"
 #include "Store/MailStore.h"
 #include "Settings.h"
 #include "Ui/MainModel.h"
@@ -439,6 +440,13 @@ namespace Kabelpost::Probes
         for (auto const& [name, count] : names)
             report.Line(L"  " + Core::Json::FromUtf8(name) + L" " + std::to_wstring(count));
         return 0;
+    }
+
+    int RunCalendarWriteProbe()
+    {
+        winrt::init_apartment(winrt::apartment_type::multi_threaded);
+        Report report;
+        return Mail::CalendarService::ProbeWrite([&](std::wstring const& line) { report.Line(line); });
     }
 
     int RunSummaryProbe()

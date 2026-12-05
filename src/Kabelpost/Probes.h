@@ -64,6 +64,10 @@ namespace Kabelpost::Probes
     /// their names only.
     int RunAccountsProbe();
 
+    /// --probe-calendar-write: a test event added to a Google calendar,
+    /// moved, then deleted (Mail::CalendarService::ProbeWrite).
+    int RunCalendarWriteProbe();
+
     /// --probe-ai[=question]: the assistant's whole loop - worker, model,
     /// prompt, tool calls, answer - against made-up mail, so no real mail
     /// is read. Logs each tool call and the answer, with timings.

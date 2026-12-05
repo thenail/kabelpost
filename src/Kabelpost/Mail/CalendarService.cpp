@@ -513,4 +513,90 @@ namespace Kabelpost::Mail
                 });
         }
     }
+
+    int CalendarService::ProbeWrite(std::function<void(std::wstring const&)> const& say)
+    {
+        Core::Store::MailStore store(Core::Store::MailStore::DefaultPath(), false);
+        std::optional<Core::Store::CalendarRecord> calendar;
+        std::optional<Core::Store::AccountRecord> account;
+        for (auto& a : store.Accounts())
+        {
+            if (a.Auth != "google") continue;
+            for (auto& c : store.Calendars())
+                if (c.AccountId == a.Id && c.Writable && !calendar) calendar = c;
+            if (calendar)
+            {
+                account = a;
+                break;
+            }
+        }
+        if (!calendar)
+        {
+            say(L"no Google account with a calendar that can be written to");
+            return 1;
+        }
+        say(L"calendar " + std::to_wstring(calendar->Id) + L" of account " + std::to_wstring(account->Id));
+
+        // What Google holds for the event now: its start, or that it is gone.
+        auto check = [&](std::string const& key) -> std::wstring
+        {
+            std::wstring problem;
+            auto token = CalendarToken(*account, problem);
+            if (token.empty()) return L"no token: " + problem;
+            auto fetched = Get(Cal::Google::EventUrl(calendar->RemoteId, key), token);
+            SecureZeroMemory(token.data(), token.size());
+            if (!fetched.Body) return L"Google: " + fetched.Problem;
+            if (fetched.Body->find("\"cancelled\"") != std::string::npos) return L"Google: cancelled (deleted)";
+            auto event = Cal::Google::ParseEvent(*fetched.Body);
+            return event ? L"Google: start " + std::to_wstring(event->Start) : L"Google: unreadable";
+        };
+        // The key Google gave the probe's event, as the store now has it.
+        std::wstring title = L"Kabelpost test event (deleted again)";
+        auto keyOf = [&]() -> std::optional<Core::Calendar::Event>
+        {
+            for (auto& e : store.Events(0, INT64_MAX, false))
+                if (e.CalendarId == calendar->Id && e.Title == title) return static_cast<Core::Calendar::Event>(e);
+            return std::nullopt;
+        };
+
+        auto now = static_cast<int64_t>(std::time(nullptr));
+        Core::Calendar::Event event;
+        event.Title = title;
+        event.Start = (now / 3600 + 24) * 3600;
+        event.End = event.Start + 1800;
+        event.Own = true;
+
+        Write add;
+        add.CalendarId = calendar->Id;
+        add.After = event;
+        auto problem = WriteEvent(store, add);
+        say(L"add: " + (problem.empty() ? std::wstring(L"ok") : problem));
+        auto added = keyOf();
+        if (!problem.empty() || !added)
+        {
+            if (problem.empty()) say(L"add: not in the store afterwards");
+            return 1;
+        }
+        say(L"  start " + std::to_wstring(added->Start) + L", " + check(added->Key));
+
+        Write change;
+        change.CalendarId = calendar->Id;
+        change.Before = *added;
+        change.After = *added;
+        change.After.Start += 3600;
+        change.After.End += 3600;
+        problem = WriteEvent(store, change);
+        say(L"change (an hour later): " + (problem.empty() ? std::wstring(L"ok") : problem));
+        auto changed = keyOf();
+        say(L"  start " + (changed ? std::to_wstring(changed->Start) : std::wstring(L"?")) + L", " + check(added->Key));
+
+        Write remove;
+        remove.CalendarId = calendar->Id;
+        remove.Before = changed ? *changed : *added;
+        remove.Remove = true;
+        problem = WriteEvent(store, remove);
+        say(L"delete: " + (problem.empty() ? std::wstring(L"ok") : problem));
+        say(L"  in the store: " + std::wstring(keyOf() ? L"still" : L"gone") + L", " + check(added->Key));
+        return problem.empty() ? 0 : 1;
+    }
 }

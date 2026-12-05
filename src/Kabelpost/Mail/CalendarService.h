@@ -59,6 +59,13 @@ namespace Kabelpost::Mail
         /// Kabelpost read its calendar: the page offers to sign in again.
         static constexpr wchar_t NeedsAccess[] = L"access";
 
+        /// --probe-calendar-write: a test event added to the first
+        /// writable calendar of a Google account, moved an hour, then
+        /// deleted, each through the same write the calendar page makes,
+        /// and each checked against what Google then holds. Says how it
+        /// went line by line; nothing of the calendar's own events.
+        static int ProbeWrite(std::function<void(std::wstring const&)> const& say);
+
     private:
         struct Shared
         {

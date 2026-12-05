@@ -191,6 +191,8 @@ int __stdcall wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
         return Kabelpost::Probes::RunAiProbe(L"");
     if (Kabelpost::CommandLine::Has(L"--probe-accounts"))
         return Kabelpost::Probes::RunAccountsProbe();
+    if (Kabelpost::CommandLine::Has(L"--probe-calendar-write"))
+        return Kabelpost::Probes::RunCalendarWriteProbe();
     if (auto address = Kabelpost::CommandLine::Value(L"--probe-headers"))
         return Kabelpost::Probes::RunHeadersProbe(*address);
     if (auto text = Kabelpost::CommandLine::Value(L"--probe-mentions"))

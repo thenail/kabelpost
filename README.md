@@ -47,6 +47,7 @@ Strings are kept in one table, `src\Kabelpost\Strings\strings.csv`;
 | `--background` | Starts with only the tray icon, as at sign-in |
 | `--theme=dark\|light` | Overrides the app theme |
 | `--lang=sv` | Overrides the display language |
+| `--probe-calendar-write` | Adds a test event to the first writable calendar of a Google account, moves it an hour, deletes it, and checks each step against Google; statuses in `probe.txt` beside the exe |
 | `--probe-panel=folder` | Draws the taskbar panel into pictures there (light, dark, high contrast), then exits |
 | `--probe-panel-window=folder` | Opens the panel's window without the focus, photographs it, then exits |
 
